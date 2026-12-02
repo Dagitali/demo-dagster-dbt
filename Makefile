@@ -11,3 +11,17 @@ live:
 	uv run travel-demo run
 backfill:
 	uv run travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
+
+.PHONY: check check-pre-commit check-pre-push format format-check typecheck guardrails
+check: lint format-check typecheck guardrails test
+check-pre-commit: lint format-check guardrails
+check-pre-push: check
+format:
+	uv run ruff check --fix .
+	uv run ruff format .
+format-check:
+	uv run ruff format --check .
+typecheck:
+	uv run mypy
+guardrails:
+	popo check-all --profile guardrails

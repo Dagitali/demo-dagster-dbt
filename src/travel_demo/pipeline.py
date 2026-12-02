@@ -1,4 +1,4 @@
-"""Bounded NWS extraction, validated partition replacement and dbt execution."""
+"""Validate NWS partitions, replace raw data and execute dbt."""
 
 from __future__ import annotations
 
@@ -8,8 +8,9 @@ import json
 import os
 import subprocess
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlparse
 
 import duckdb
@@ -19,25 +20,65 @@ from urllib3.util.retry import Retry
 
 ROOT = Path(__file__).resolve().parents[2]
 STATIONS = ('KBOS', 'KJFK', 'KEWR')
+WeatherRow = tuple[str, str, datetime, date, float | None, float | None]
 
 
 def warehouse() -> Path:
-    path = Path(os.environ.get('TRAVEL_WAREHOUSE', str(ROOT / 'data/travel.duckdb'))).resolve()
+    """Resolve the local warehouse and create its parent directory.
+
+    Returns
+    -------
+    Path
+        Absolute DuckDB path.
+
+    Raises
+    ------
+    OSError
+        If the parent directory cannot be created.
+    """
+    path = Path(
+        os.environ.get('TRAVEL_WAREHOUSE', str(ROOT / 'data/travel.duckdb'))
+    ).resolve()
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 
 
 def day_bounds(day: str) -> tuple[datetime, datetime]:
-    start = datetime.combine(date.fromisoformat(day), datetime.min.time(), timezone.utc)
+    """Compute a half-open UTC day interval.
+
+    Parameters
+    ----------
+    day : str
+        Calendar partition in ISO YYYY-MM-DD format.
+
+    Returns
+    -------
+    tuple[datetime, datetime]
+        Inclusive midnight start and exclusive next midnight.
+
+    Raises
+    ------
+    ValueError
+        If the date is invalid.
+    """
+    start = datetime.combine(date.fromisoformat(day), datetime.min.time(), UTC)
     return start, start + timedelta(days=1)
 
 
 def session() -> requests.Session:
+    """Create the context-managed HTTP client with bounded retries.
+
+    Returns
+    -------
+    HTTP client
+        Client used by fetch; close it after the ingestion operation.
+    """
     client = requests.Session()
     client.headers.update(
         {
             'User-Agent': os.environ.get(
-                'NWS_USER_AGENT', 'Dagitali-travel-demo/0.1 (local educational analytics)'
+                'NWS_USER_AGENT',
+                'Dagitali-travel-demo/0.1 (local educational analytics)',
             ),
             'Accept': 'application/geo+json',
         }
@@ -53,10 +94,37 @@ def session() -> requests.Session:
     return client
 
 
-def fetch(day: str, station: str, client: requests.Session) -> list[dict]:
+def fetch(day: str, station: str, client: requests.Session) -> list[dict[str, Any]]:
+    """Fetch every page for one airport and UTC date.
+
+    Parameters
+    ----------
+    day : str
+        ISO calendar partition.
+    station : str
+        Expected ICAO airport station identifier.
+    client : HTTP client
+        Configured client; caller owns its lifecycle.
+
+    Returns
+    -------
+    list of dict
+        Original NWS features, including observations at the end boundary.
+
+    Raises
+    ------
+    ValueError
+        If pagination is unsafe, cyclic, excessive or malformed.
+    Exception
+        If HTTP requests fail after configured retries.
+    """
     start, end = day_bounds(day)
     url = f'https://api.weather.gov/stations/{station}/observations'
-    params = {'start': start.isoformat(), 'end': end.isoformat(), 'limit': 500}
+    params: dict[str, Any] | None = {
+        'start': start.isoformat(),
+        'end': end.isoformat(),
+        'limit': 500,
+    }
     records, seen = [], set()
     for _ in range(20):
         if (
@@ -77,9 +145,36 @@ def fetch(day: str, station: str, client: requests.Session) -> list[dict]:
     raise ValueError('NWS pagination exceeded 20 pages; refusing partial load')
 
 
-def normalize(features: list[dict], day: str, station: str) -> list[tuple]:
+def normalize(
+    features: list[dict[str, Any]], day: str, station: str
+) -> list[WeatherRow]:
+    """Project and validate station observations without imputing nulls.
+
+    Parameters
+    ----------
+    features : list of dict
+        NWS features or explicitly synthetic weather records.
+    day : str
+        ISO date defining the half-open UTC interval.
+    station : str
+        Expected ICAO identifier for every selected observation.
+
+    Returns
+    -------
+    list of tuple
+        Deduplicated identifier, station, timestamp, date, km/h and meters.
+
+    Raises
+    ------
+    ValueError
+        If units, ranges, timestamps, station or partition coverage fail.
+    KeyError
+        If required observation fields are absent.
+    TypeError
+        If a source value has an incompatible type.
+    """
     start, end = day_bounds(day)
-    rows = {}
+    rows: dict[str, WeatherRow] = {}
     for feature in features:
         p = feature['properties']
         observed = datetime.fromisoformat(p['timestamp'].replace('Z', '+00:00'))
@@ -89,7 +184,7 @@ def normalize(features: list[dict], day: str, station: str) -> list[tuple]:
             continue  # NWS end can be inclusive; partition is half-open UTC.
         if p['station'].rstrip('/').split('/')[-1] != station:
             raise ValueError('Unexpected station')
-        values = []
+        values: list[float | None] = []
         for field, unit, maximum in [
             ('windSpeed', 'wmoUnit:km_h-1', 500),
             ('visibility', 'wmoUnit:m', 200000),
@@ -101,29 +196,64 @@ def normalize(features: list[dict], day: str, station: str) -> list[tuple]:
                     raise ValueError(f'Invalid {field} unit or range')
                 value = float(value)
             values.append(value)
-        key = f'{station}:{observed.astimezone(timezone.utc).isoformat()}'
-        rows[key] = (key, station, observed, date.fromisoformat(day), *values)
+        key = f'{station}:{observed.astimezone(UTC).isoformat()}'
+        rows[key] = (
+            key,
+            station,
+            observed,
+            date.fromisoformat(day),
+            values[0],
+            values[1],
+        )
     if not rows:
         raise ValueError(f'No observations for {station} on {day}; partition preserved')
     return list(rows.values())
 
 
-def ingest(day: str, fixture: bool = False) -> dict:
+def ingest(day: str, fixture: bool = False) -> dict[str, Any]:
+    """Validate all airports before transactionally replacing a day.
+
+    Parameters
+    ----------
+    day : str
+        ISO UTC partition date.
+    fixture : bool, optional
+        Use synthetic weather instead of live HTTP when true.
+
+    Returns
+    -------
+    dict
+        Partition date, loaded row count and explicit source mode.
+
+    Raises
+    ------
+    Exception
+        If extraction, validation, archiving or a warehouse write fails.
+        Database failures roll back the raw replacement and successful audit.
+    """
     day_bounds(day)
     rows, snapshots = [], []
     fixture_data = (
-        json.loads((ROOT / 'tests/fixtures/weather.json').read_text()) if fixture else None
+        json.loads((ROOT / 'tests/fixtures/weather.json').read_text())
+        if fixture
+        else None
     )
     with session() as client:
         for station in STATIONS:
-            features = fixture_data[station] if fixture else fetch(day, station, client)
+            features = (
+                fixture_data[station]
+                if fixture_data is not None
+                else fetch(day, station, client)
+            )
             rows.extend(normalize(features, day, station))
             content = json.dumps(features, sort_keys=True).encode()
             digest = hashlib.sha256(content).hexdigest()
             archive = ROOT / 'data/raw' / day / f'{station}-{digest}.json'
             archive.parent.mkdir(parents=True, exist_ok=True)
             archive.write_bytes(content)
-            snapshots.append({'station': station, 'sha256': digest, 'path': str(archive)})
+            snapshots.append(
+                {'station': station, 'sha256': digest, 'path': str(archive)}
+            )
     mode = 'synthetic_fixture' if fixture else 'nws_live'
     # One writer only. All stations validate before replacing the day, in one transaction.
     with duckdb.connect(str(warehouse())) as con:
@@ -138,7 +268,7 @@ def ingest(day: str, fixture: bool = False) -> dict:
         con.execute('BEGIN TRANSACTION')
         try:
             con.execute('DELETE FROM raw.weather WHERE observation_date = ?', [day])
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
             con.executemany(
                 'INSERT INTO raw.weather VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
                 [(*row, mode, now) for row in rows],
@@ -157,6 +287,24 @@ def ingest(day: str, fixture: bool = False) -> dict:
 
 
 def dbt(command: str, day: str) -> None:
+    """Run dbt against the selected warehouse and partition.
+
+    Parameters
+    ----------
+    command : str
+        dbt subcommand such as build or parse.
+    day : str
+        ISO UTC partition passed as a dbt variable.
+
+    Raises
+    ------
+    ValueError
+        If the date is invalid.
+    subprocess.CalledProcessError
+        If dbt exits unsuccessfully.
+    OSError
+        If the executable cannot be started.
+    """
     day_bounds(day)  # Validate before embedding date in dbt vars / SQL hooks.
     env = {
         **os.environ,
@@ -181,10 +329,21 @@ def dbt(command: str, day: str) -> None:
 
 
 def main() -> None:
+    """Execute the sequential command-line ingestion and dbt workflow.
+
+    Raises
+    ------
+    SystemExit
+        If arguments are invalid or command-line help is requested.
+    Exception
+        If an ingestion or dbt operation fails.
+    """
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=['ingest', 'build', 'run', 'backfill', 'parse'])
     parser.add_argument(
-        '--date', default=(datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
+        'command', choices=['ingest', 'build', 'run', 'backfill', 'parse']
+    )
+    parser.add_argument(
+        '--date', default=(datetime.now(UTC).date() - timedelta(days=1)).isoformat()
     )
     parser.add_argument('--end', help='Inclusive end for backfill')
     parser.add_argument(

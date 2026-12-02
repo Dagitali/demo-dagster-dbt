@@ -1,6 +1,8 @@
 """Partitioned raw asset and native dbt model assets with streamed test results."""
 
 import os
+from collections.abc import Iterator
+from typing import Any
 
 from dagster import (
     AssetExecutionContext,
@@ -24,17 +26,60 @@ os.environ['TRAVEL_WAREHOUSE'] = str(warehouse())
 
 
 @asset(partitions_def=PARTITIONS, retry_policy=RetryPolicy(max_retries=2, delay=5))
-def raw_weather(context: AssetExecutionContext):
-    result = ingest(context.partition_key, fixture=os.environ.get('TRAVEL_FIXTURE') == '1')
+def raw_weather(context: AssetExecutionContext) -> MaterializeResult:
+    """Load and validate one daily raw asset partition.
+
+    Parameters
+    ----------
+    context : AssetExecutionContext
+        Execution context containing the ISO UTC partition key.
+
+    Returns
+    -------
+    MaterializeResult
+        Successful load metadata including row count and source mode.
+
+    Raises
+    ------
+    Exception
+        If extraction, validation or transactional loading fails.
+    """
+    result = ingest(
+        context.partition_key, fixture=os.environ.get('TRAVEL_FIXTURE') == '1'
+    )
     return MaterializeResult(metadata=result)
 
 
 @dbt_assets(
-    manifest=MANIFEST, partitions_def=PARTITIONS, retry_policy=RetryPolicy(max_retries=2, delay=5)
+    manifest=MANIFEST,
+    partitions_def=PARTITIONS,
+    retry_policy=RetryPolicy(max_retries=2, delay=5),
 )
-def weather_models(context: AssetExecutionContext, dbt: DbtCliResource):
+def weather_models(
+    context: AssetExecutionContext, dbt: DbtCliResource
+) -> Iterator[Any]:
+    """Stream dbt materializations and test events for one partition.
+
+    Parameters
+    ----------
+    context : AssetExecutionContext
+        Selected partition and asset execution context.
+    dbt : DbtCliResource
+        Configured project and profile resource.
+
+    Yields
+    ------
+    Dagster event
+        Native dbt model materialization or data-test event.
+
+    Raises
+    ------
+    Exception
+        If the dbt invocation or event translation fails.
+    """
     yield from dbt.cli(
-        ['build', '--vars', '{"partition_date": "' + context.partition_key + '"}'], context=context
+        ['build', '--vars', '{"partition_date": "' + context.partition_key + '"}'],
+        context=context,
     ).stream()
 
 
