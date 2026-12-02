@@ -81,3 +81,8 @@ builds, corrections, deletion reconciliation, failures and multi-day preservatio
 This private Dagitali repository is hosted at https://github.com/Dagitali/demo-dagster-dbt.
 GitHub Actions provides CI; local verification evidence is recorded separately.
 No production deployment is implied.
+
+## Contributing and license
+
+See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
+[changelog](CHANGELOG.md) and the [MIT license](LICENSE).

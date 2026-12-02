@@ -49,3 +49,9 @@ explicit. No BTS actual-delay ingestion or FAA/OpenSky integration is implemente
 The model is a weather exposure screening proxy, not a measured flight delay,
 prediction, or corporate cost metric. Single-machine, serialized writers only.
 See SOURCES.md and ARCHITECTURE.md for access probes, source semantics and recovery.
+
+## Subsequent hosted verification
+
+The initial GitHub Actions run passed after private repository publication.
+Historical local test evidence above describes the original implementation.
+See the repository Actions tab for current branch results.

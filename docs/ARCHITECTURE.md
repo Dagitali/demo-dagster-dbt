@@ -43,7 +43,7 @@ at 31 days by CLI. Future dates and unavailable source history fail coverage.
 ## Dagitali reuse review
 
 Inspected sibling `demo-aws-cdk-data-pipeline`, `.make`, Popo and local ETLPlus at
-`~/Documents/GitHub/Startups/Dagitali/ETLPlus`.
+[Dagitali/ETLPlus](https://github.com/Dagitali/ETLPlus).
 Popo inspected revision: 92083b6ba41eb8aaa3aa2a328b39078d523c53f5.
 ETLPlus inspected revision: 41a99fc7bf5bbdaccafba0bf8a196bacca524ef7.
 Adopted source layout, canonical pyproject metadata, Python 3.13, Ruff single quotes,
