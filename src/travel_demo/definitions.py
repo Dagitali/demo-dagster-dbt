@@ -1,4 +1,6 @@
-"""Partitioned raw asset and native dbt model assets with streamed test results."""
+"""
+Partitioned raw asset and native dbt model assets with streamed test results.
+"""
 
 import os
 from collections.abc import Iterator
