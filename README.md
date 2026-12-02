@@ -86,3 +86,8 @@ No production deployment is implied.
 
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
 [changelog](CHANGELOG.md) and the [MIT license](LICENSE).
+
+## Quality and shared contracts
+
+Run `uv run make check-pre-push` for the complete offline gate.
+See [publication and parity policy](docs/PUBLICATION.md).
