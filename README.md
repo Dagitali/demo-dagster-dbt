@@ -1,11 +1,11 @@
-# demo-dagster-dbt
+# Demo Dagster dbt
 
 Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS),
 JFK (KJFK), Newark (KEWR). Python ingestion, DuckDB, dbt and Dagster.
 Same data contract, SQL, fixtures and common tests as the sibling demo.
 No corporate travel records or actual delay claims. No cloud account or API key required.
 
-## Quick start
+## Quick Start
 
 Prerequisite: [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv can provision it).
 Run commands from this repository root. Source checkout is the supported execution
@@ -55,7 +55,7 @@ setting Dagster run queue max_concurrent_runs=1 (DuckDB single writer).
 Definitions require a parsed manifest; rerun parse after changing dbt models.
 
 
-## Incremental processing and recovery
+## Incremental Processing and Recovery
 
 ```sh
 uv run travel-demo run --date 2026-11-29 --fixture
@@ -69,7 +69,7 @@ Serialize all writers. Fixtures replace live data for the same date: use separat
 fact counts remain stable. Tests use temporary warehouses and include actual dbt
 builds, corrections, deletion reconciliation, failures and multi-day preservation.
 
-## Standards and further reading
+## Standards and Further Reading
 
 - [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
 - [Source evaluation, units and risk interpretation](docs/SOURCES.md)
@@ -82,12 +82,12 @@ This private Dagitali repository is hosted at https://github.com/Dagitali/demo-d
 GitHub Actions provides CI; local verification evidence is recorded separately.
 No production deployment is implied.
 
-## Contributing and license
+## Contributing and License
 
 See [contributing](CONTRIBUTING.md), [security](SECURITY.md),
 [changelog](CHANGELOG.md) and the [MIT license](LICENSE).
 
-## Quality and shared contracts
+## Quality and Shared Contracts
 
 Run `uv run make check-pre-push` for the complete offline gate.
 See [publication and parity policy](docs/PUBLICATION.md).
