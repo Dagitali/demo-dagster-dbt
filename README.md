@@ -1,0 +1,83 @@
+# demo-dagster-dbt
+
+Interview-ready local Northeast airport weather exposure analytics: Boston (KBOS),
+JFK (KJFK), Newark (KEWR). Python ingestion, DuckDB, dbt and Dagster.
+Same data contract, SQL, fixtures and common tests as the sibling demo.
+No corporate travel records or actual delay claims. No cloud account or API key required.
+
+## Quick start
+
+Prerequisite: [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv can provision it).
+Run commands from this repository root. Source checkout is the supported execution
+layout: dbt models and fixtures are repository assets, not wheel package resources.
+
+```sh
+uv sync --frozen
+make demo
+make test
+make lint
+make backfill
+# Live previous complete UTC day; requires internet:
+make live
+```
+
+`make demo` uses clearly labeled synthetic weather dated 2026-11-29, including normal,
+elevated and unknown observations. `make live` always calls NWS and fails on an
+unavailable API; it never silently substitutes fixtures. `TRAVEL_WAREHOUSE` can set
+an absolute alternative DuckDB path. Default: `data/travel.duckdb`.
+
+Query results with Python:
+
+```sh
+uv run python -c "import duckdb; print(duckdb.connect('data/travel.duckdb').sql('select * from analytics.mart_airport_day order by observation_date, station'))"
+```
+
+## Orchestrator
+
+```sh
+uv run travel-demo parse
+uv run python scripts/smoke_orchestrator.py
+# Interactive asset lineage and partition/backfill UI (Ctrl-C to stop):
+mkdir -p .dagster
+cp config/dagster.yaml .dagster/dagster.yaml
+export DAGSTER_HOME="$PWD/.dagster"
+uv run dagster dev -m travel_demo.definitions
+```
+
+Native `dagster-dbt` assets stream dbt model materializations and test results.
+The source metadata maps `raw.weather` to the `raw_weather` upstream asset.
+Daily UTC partitions begin 2026-11-28. Materialize a selected day or request a
+partition range in the UI; only dates in provider retention are live-backfillable.
+Use the common sequential CLI for the simplest safe backfill. The 06:00 UTC
+schedule should target the previous complete day; launch daemon only after
+setting Dagster run queue max_concurrent_runs=1 (DuckDB single writer).
+`TRAVEL_FIXTURE=1` explicitly opts into synthetic smoke inputs.
+Definitions require a parsed manifest; rerun parse after changing dbt models.
+
+
+## Incremental processing and recovery
+
+```sh
+uv run travel-demo run --date 2026-11-29 --fixture
+uv run travel-demo run --date 2026-11-29 --fixture  # idempotent replay
+uv run travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
+uv run travel-demo build --date 2026-11-29         # recover failed dbt step
+```
+
+Serialize all writers. Fixtures replace live data for the same date: use separate
+`TRAVEL_WAREHOUSE` paths when comparing them. Audits append on successful replays;
+fact counts remain stable. Tests use temporary warehouses and include actual dbt
+builds, corrections, deletion reconciliation, failures and multi-day preservation.
+
+## Standards and further reading
+
+- [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
+- [Source evaluation, units and risk interpretation](docs/SOURCES.md)
+- [Local verification evidence](docs/VERIFICATION.md)
+- `uv.lock` records each project's resolved environment; CI uses `uv sync --frozen`.
+- Popo consumer policy is in `pyproject.toml`. Optional local check:
+  `uv run --with ../popo popo check-python-policy --root "$PWD"`.
+
+This private Dagitali repository is hosted at https://github.com/Dagitali/demo-dagster-dbt.
+GitHub Actions provides CI; local verification evidence is recorded separately.
+No production deployment is implied.

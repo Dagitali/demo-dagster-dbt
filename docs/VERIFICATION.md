@@ -1,0 +1,51 @@
+# Local verification — 2026-12-01
+
+Executed on macOS Apple Silicon with Python 3.13.15. Each project has its own
+virtual environment and `uv.lock`; `uv sync --frozen` passed.
+
+| Check | Result |
+| --- | --- |
+| Ruff | All checks passed |
+| pytest | 5 passed, including real dbt builds |
+| dbt live build | 3 models + 13 data tests passed (16 total nodes) |
+| Real orchestrator fixture smoke | Passed |
+| Documented `make backfill` | Both 2026-11-28 and 2026-11-29 passed, 16 nodes each |
+| Popo Python policy | PASS using sibling Popo in Python 3.13 |
+| Common source and dbt parity | Identical ingestion, tests and SQL in both repos |
+| Live and fixture output parity | Both warehouse results match across projects |
+
+Live NWS partition 2026-11-30: **268 observations**, three airport-day mart rows.
+Two-day synthetic weather fixture: **24 observations**, six airport-day rows.
+Fixtures include null measurements, high wind and low visibility. No employee or
+expense data is fabricated. `source_mode` distinguishes synthetic from live data.
+Integration tests prove repeated processing, preservation of another date,
+late corrections and deleted-observation reconciliation. Failed station data
+preserves the previous raw partition and does not append a successful audit.
+
+Raw JSON snapshots and audit hashes are in `data/raw/` and `raw.ingestion_runs`.
+Live warehouse: `data/live.duckdb`. Fixture warehouse: `data/travel.duckdb`.
+Ignored local logs: `data-test.log`, `lint-check.log`, `popo-check.log`,
+`orchestrator-smoke.log`, `live-smoke.log`, `backfill-smoke.log`.
+
+## Resolved versions
+
+- dbt-core: 1.12.7
+- dbt-duckdb: 1.11.1
+- duckdb: 1.5.6
+- dagster: 1.13.31
+- dagster-dbt: 0.29.31
+
+Native dagster-dbt materializations and asset check events streamed successfully.
+QueuedRunCoordinator config was loaded with max_concurrent_runs=1. Schedule
+evaluation at 2026-12-01 06:00 UTC selected partition 2026-11-30. A Dagster
+asset selection BetaWarning was emitted; the actual run completed successfully.
+
+## Limits of this verification
+
+CI configuration is provided, but GitHub-hosted CI was not run. Interactive web
+servers and persistent scheduler daemons were not exercised. Live HTTP access
+can change; NWS retention limits historical replay and missing values remain
+explicit. No BTS actual-delay ingestion or FAA/OpenSky integration is implemented.
+The model is a weather exposure screening proxy, not a measured flight delay,
+prediction, or corporate cost metric. Single-machine, serialized writers only.
+See SOURCES.md and ARCHITECTURE.md for access probes, source semantics and recovery.
