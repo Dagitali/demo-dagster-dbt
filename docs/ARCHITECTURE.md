@@ -1,4 +1,4 @@
-# Architecture and interview walkthrough
+# Architecture and Interview Walkthrough
 
 `NWS / synthetic fixture -> immutable content-addressed JSON -> validated raw.weather`
 `-> dbt stg_weather -> incremental fct_weather_risk -> mart_airport_day`
@@ -21,7 +21,7 @@ No minimum observation cadence is enforced: coverage is a presence check, not pr
 24-hour completeness. Monitor observation counts and missingness before real decisions.
 Raw archive replay loader is not implemented; archives are retained for forensic recovery.
 
-## Operational boundaries
+## Operational Boundaries
 
 Local warehouse uses one writer; serialize whole ingest+dbt runs. Airflow max_active_runs=1;
 Dagster demo CLI uses one in-process materialization. For concurrent Dagster UI/daemon
@@ -31,7 +31,7 @@ object storage, transactional warehouse, source SLAs, secrets management, struct
 monitoring, schema evolution and atomic mart publication. Date ranges are bounded
 at 31 days by CLI. Future dates and unavailable source history fail coverage.
 
-## Five-minute interview story
+## Five-Minute Interview Story
 
 1. State the stakeholder question: which Northeast airports had elevated weather exposure?
 2. Show `make demo`, the three mart rows and provenance. Explain proxy vs actual delays.
@@ -40,10 +40,10 @@ at 31 days by CLI. Future dates and unavailable source history fail coverage.
 5. Show scheduler dependency graph, retries and partition semantics.
 6. Discuss single-writer local tradeoff and moving dbt SQL to an enterprise warehouse.
 
-## Dagitali reuse review
+## Dagitali Reuse Review
 
 Inspected sibling `demo-aws-cdk-data-pipeline`, `.make`, Popo and local ETLPlus at
-`~/Documents/GitHub/Startups/Dagitali/ETLPlus`.
+[Dagitali/ETLPlus](https://github.com/Dagitali/ETLPlus).
 Popo inspected revision: 92083b6ba41eb8aaa3aa2a328b39078d523c53f5.
 ETLPlus inspected revision: 41a99fc7bf5bbdaccafba0bf8a196bacca524ef7.
 Adopted source layout, canonical pyproject metadata, Python 3.13, Ruff single quotes,

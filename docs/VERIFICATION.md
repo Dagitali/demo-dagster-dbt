@@ -1,4 +1,4 @@
-# Local verification — 2026-12-01
+# Local Verification — 2026-12-01
 
 Executed on macOS Apple Silicon with Python 3.13.15. Each project has its own
 virtual environment and `uv.lock`; `uv sync --frozen` passed.
@@ -27,7 +27,7 @@ Live warehouse: `data/live.duckdb`. Fixture warehouse: `data/travel.duckdb`.
 Ignored local logs: `data-test.log`, `lint-check.log`, `popo-check.log`,
 `orchestrator-smoke.log`, `live-smoke.log`, `backfill-smoke.log`.
 
-## Resolved versions
+## Resolved Versions
 
 - dbt-core: 1.12.7
 - dbt-duckdb: 1.11.1
@@ -40,7 +40,7 @@ QueuedRunCoordinator config was loaded with max_concurrent_runs=1. Schedule
 evaluation at 2026-12-01 06:00 UTC selected partition 2026-11-30. A Dagster
 asset selection BetaWarning was emitted; the actual run completed successfully.
 
-## Limits of this verification
+## Limits of This Verification
 
 CI configuration is provided, but GitHub-hosted CI was not run. Interactive web
 servers and persistent scheduler daemons were not exercised. Live HTTP access
@@ -49,3 +49,20 @@ explicit. No BTS actual-delay ingestion or FAA/OpenSky integration is implemente
 The model is a weather exposure screening proxy, not a measured flight delay,
 prediction, or corporate cost metric. Single-machine, serialized writers only.
 See SOURCES.md and ARCHITECTURE.md for access probes, source semantics and recovery.
+
+## Subsequent Hosted Verification
+
+The initial GitHub Actions run passed after private repository publication.
+Historical local test evidence above describes the original implementation.
+See the repository Actions tab for current branch results.
+
+## Public-Readiness PR Validation — 2026-12-02
+
+The three stacked review passes add MIT/public docs, local guardrails/contracts,
+and CI/parity enforcement. Final local `uv run make check-pre-push` passed:
+8 pytest tests, strict typing of ingestion and parity modules, Ruff lint and
+format checks, the configured Popo profile and actual fixture pipeline smoke.
+The smoke passed three dbt models and 13 data tests. All-file pre-commit hooks
+and explicit comparisons against both sibling checkouts passed before push.
+These results do not claim that hosted branch-protection rules were configured.
+Review the PR Actions checks for hosted results; repositories remain private.
