@@ -76,7 +76,7 @@ builds, corrections, deletion reconciliation, failures and multi-day preservatio
 - [Local verification evidence](docs/VERIFICATION.md)
 - `uv.lock` records each project's resolved environment; CI uses `uv sync --frozen`.
 - Popo consumer policy is in `pyproject.toml`. Optional local check:
-  `uv run --with ../popo popo check-python-policy --root "$PWD"`.
+  `uv run make guardrails`.
 
 This private Dagitali repository is hosted at https://github.com/Dagitali/demo-dagster-dbt.
 GitHub Actions provides CI; local verification evidence is recorded separately.
