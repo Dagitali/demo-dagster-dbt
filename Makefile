@@ -13,8 +13,8 @@ backfill:
 	uv run travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixture
 
 .PHONY: check check-pre-commit check-pre-push format format-check typecheck guardrails
-check: lint format-check typecheck guardrails parity test
-check-pre-commit: lint format-check guardrails
+check: lint format-check typecheck guardrails docs-check parity test
+check-pre-commit: lint format-check guardrails docs-check
 check-pre-push: check smoke
 format:
 	uv run ruff check --fix .
@@ -34,3 +34,13 @@ parity:
 smoke:
 	uv run travel-demo parse
 	uv run python scripts/smoke_orchestrator.py
+
+.PHONY: hooks docs-check test-unit test-integration
+hooks:
+	uv run python -m travel_demo.hooks
+docs-check:
+	uv run python -m travel_demo.markdown
+test-unit:
+	uv run pytest tests/unit
+test-integration:
+	uv run pytest tests/integration
