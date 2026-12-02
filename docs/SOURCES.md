@@ -1,4 +1,4 @@
-# Source selection and contracts
+# Source Selection and Contracts
 
 Evaluated 2026-12-01. Both demos use identical NWS airport weather observations.
 No employee, expense, itinerary or synthetic corporate records are included.
@@ -29,7 +29,7 @@ thresholds, not flight operating minimums, a causal estimate, or a delay forecas
 Observation percentages are not time-weighted: ASOS special reports can bias them.
 UTC day is deliberate; local airport business dates would require timezone modeling.
 
-## Direct access probes on 2026-12-01
+## Direct Access Probes on 2026-12-01
 
 - NWS KBOS observations: HTTP 200, valid GeoJSON. Full live daily runs fetched
   KBOS/KJFK/KEWR for 2026-11-30: 268 validated rows in each demo.
