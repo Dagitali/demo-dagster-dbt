@@ -78,7 +78,7 @@ builds, corrections, deletion reconciliation, failures and multi-day preservatio
 - Popo consumer policy is in `pyproject.toml`. Optional local check:
   `make self-check`.
 
-This private Dagitali repository is hosted at https://github.com/Dagitali/demo-dagster-dbt.
+This Dagitali repository is hosted at https://github.com/Dagitali/demo-dagster-dbt.
 GitHub Actions provides CI; local verification evidence is recorded separately.
 No production deployment is implied.
 
