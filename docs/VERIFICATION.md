@@ -1,5 +1,10 @@
 # Local Verification — 2026-12-01
 
+This file contains dated execution snapshots. Earlier test counts and branch
+references are historical; use [publication policy](PUBLICATION.md) for current
+commands and review routing.
+
+
 Executed on macOS Apple Silicon with Python 3.13.15. Each project has its own
 virtual environment and `uv.lock`; `uv sync --frozen` passed.
 
