@@ -4,6 +4,7 @@ Partitioned raw asset and native dbt model assets with streamed test results.
 
 import os
 from collections.abc import Iterator, Mapping
+from pathlib import Path
 from typing import Any
 
 from dagster import (
@@ -11,7 +12,6 @@ from dagster import (
     AssetKey,
     DailyPartitionsDefinition,
     Definitions,
-    MaterializeResult,
     RetryPolicy,
     asset,
     build_schedule_from_partitioned_job,
@@ -19,17 +19,20 @@ from dagster import (
 )
 from dagster_dbt import DagsterDbtTranslator, DbtCliResource, dbt_assets
 
-from travel_demo.pipeline import ROOT, ingest, warehouse
+from travel_demo.locking import writer_lock
+from travel_demo.pipeline import ROOT, restore, stage
 
 PARTITIONS = DailyPartitionsDefinition(start_date='2026-11-28', timezone='UTC')
 PROJECT = ROOT / 'dbt'
 # Run `travel-demo parse` first; importing definitions never downloads or runs dbt.
 MANIFEST = PROJECT / 'target/manifest.json'
-os.environ['TRAVEL_WAREHOUSE'] = str(warehouse())
+WAREHOUSE = Path(
+    os.environ.get('TRAVEL_WAREHOUSE', str(ROOT / 'data/travel.duckdb'))
+).resolve()
 
 
 @asset(partitions_def=PARTITIONS, retry_policy=RetryPolicy(max_retries=2, delay=5))
-def raw_weather(context: AssetExecutionContext) -> MaterializeResult:
+def weather_snapshot(context: AssetExecutionContext) -> str:
     """Load and validate one daily raw asset partition.
 
     Parameters
@@ -39,18 +42,19 @@ def raw_weather(context: AssetExecutionContext) -> MaterializeResult:
 
     Returns
     -------
-    MaterializeResult
-        Successful load metadata including row count and source mode.
+    str
+        Immutable capture manifest; no warehouse relation is changed.
 
     Raises
     ------
     Exception
         If extraction, validation or transactional loading fails.
     """
-    result = ingest(
+    manifest = stage(
         context.partition_key, fixture=os.environ.get('TRAVEL_FIXTURE') == '1'
     )
-    return MaterializeResult(metadata=result)
+    context.add_output_metadata({'manifest': str(manifest)})
+    return str(manifest)
 
 
 class TravelTranslator(DagsterDbtTranslator):
@@ -72,7 +76,7 @@ class TravelTranslator(DagsterDbtTranslator):
             Consumer ingestion key for sources, or the default model key.
         """
         if dbt_resource_props['resource_type'] == 'source':
-            return AssetKey(['raw_weather'])
+            return AssetKey(['weather_snapshot'])
         return super().get_asset_key(dbt_resource_props)
 
 
@@ -83,7 +87,7 @@ class TravelTranslator(DagsterDbtTranslator):
     retry_policy=RetryPolicy(max_retries=2, delay=5),
 )
 def weather_models(
-    context: AssetExecutionContext, dbt: DbtCliResource
+    context: AssetExecutionContext, dbt: DbtCliResource, weather_snapshot: str
 ) -> Iterator[Any]:
     """Stream dbt materializations and test events for one partition.
 
@@ -93,6 +97,8 @@ def weather_models(
         Selected partition and asset execution context.
     dbt : DbtCliResource
         Configured project and profile resource.
+    weather_snapshot : str
+        Immutable snapshot returned by the upstream capture asset.
 
     Yields
     ------
@@ -104,15 +110,17 @@ def weather_models(
     Exception
         If the dbt invocation or event translation fails.
     """
-    yield from dbt.cli(
-        ['build', '--vars', '{"partition_date": "' + context.partition_key + '"}'],
-        context=context,
-    ).stream()
+    with writer_lock(WAREHOUSE):
+        restore(Path(weather_snapshot))
+        yield from dbt.cli(
+            ['build', '--vars', '{"partition_date": "' + context.partition_key + '"}'],
+            context=context,
+        ).stream()
 
 
 job = define_asset_job('travel_weather', selection='*', partitions_def=PARTITIONS)
 defs = Definitions(
-    assets=[raw_weather, weather_models],
+    assets=[weather_snapshot, weather_models],
     jobs=[job],
     schedules=[build_schedule_from_partitioned_job(job, hour_of_day=6)],
     resources={'dbt': DbtCliResource(project_dir=PROJECT, profiles_dir=PROJECT)},
