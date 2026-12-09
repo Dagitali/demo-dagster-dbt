@@ -40,21 +40,14 @@ at 31 days by CLI. Future dates and unavailable source history fail coverage.
 5. Show scheduler dependency graph, retries and partition semantics.
 6. Discuss single-writer local tradeoff and moving dbt SQL to an enterprise warehouse.
 
-## Dagitali Reuse Review
+## Current Dagitali Reuse
 
-Inspected sibling `demo-aws-cdk-data-pipeline`, `.make`, Popo and local ETLPlus at
-[Dagitali/ETLPlus](https://github.com/Dagitali/ETLPlus).
-Popo inspected revision: 92083b6ba41eb8aaa3aa2a328b39078d523c53f5.
-ETLPlus inspected revision: 41a99fc7bf5bbdaccafba0bf8a196bacca524ef7.
-Adopted source layout, canonical pyproject metadata, Python 3.13, Ruff single quotes,
-pytest and explicit repository policy. No sibling working tree was changed.
-ETLPlus exposes EndpointClient pagination/retry and ops transforms; the existing CDK
-demo uses `etlplus.ops.transform.transform` for projections. This demo keeps a small
-NWS-specific requests adapter because its timestamp normalization, unit contracts,
-source snapshots and transactional day replacement remain domain-specific. ETLPlus's
-broad format/database dependency set is unnecessary here. No untested optional wrapper
-is presented as a working integration. A future adapter can replace `fetch` using
-EndpointClient while preserving normalize/ingest contracts and parity tests.
-Popo Python-policy config is included; run the sibling CLI explicitly as documented.
-Shared Make fragments were reviewed but not copied wholesale: these demos need small,
-self-contained install/test commands and reproducible lock files.
+Popo v0.24.6 is installed from the immutable revision declared in pyproject.toml.
+Use `make self-check`; a sibling Popo checkout is not needed. Shared Make rules
+are adopted under `.make`, with source hashes and reviewed adaptations recorded
+in `.make/upstream.json`. See the [Make guide](../.make/README.md).
+
+The three demos currently carry matching dbt models/tests and fixture contracts.
+ETLPlus uses its published client and transform APIs in its own demo; Airflow
+and Dagster retain their domain-specific requests adapter. See each project's
+source and dependency policy for the current installed baseline.
