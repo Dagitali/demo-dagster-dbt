@@ -41,7 +41,7 @@ uv run --no-sync python scripts/smoke_orchestrator.py
 mkdir -p .dagster
 cp config/dagster.yaml .dagster/dagster.yaml
 export DAGSTER_HOME="$PWD/.dagster"
-uv run dagster dev -m travel_demo.definitions
+uv run --no-sync dagster dev -m travel_demo.definitions
 ```
 
 Native `dagster-dbt` assets stream dbt model materializations and test results.
@@ -74,7 +74,7 @@ builds, corrections, deletion reconciliation, failures and multi-day preservatio
 - [Architecture, tradeoffs and interview walkthrough](docs/ARCHITECTURE.md)
 - [Source evaluation, units and risk interpretation](docs/SOURCES.md)
 - [Local verification evidence](docs/VERIFICATION.md)
-- `uv.lock` records each project's resolved environment; CI uses `make install`.
+- `uv.lock` records each project's resolved environment; CI installs with `uv sync --locked`.
 - Popo consumer policy is in `pyproject.toml`. Optional local check:
   `make self-check`.
 
@@ -105,3 +105,8 @@ flowchart LR
 The fixture produces 4 observations per airport/day: 2 elevated, 1 unknown and
 1 normal. The elevated observation percentage is 50%; it is not a flight-delay
 rate. `make demo` demonstrates one day and `make backfill` demonstrates two.
+
+See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
+
+The prepared [0.1.5 release](docs/releases/v0.1.5.md) awaits maintainer review;
+this record does not indicate a published release.
