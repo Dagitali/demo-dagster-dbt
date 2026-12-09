@@ -1,4 +1,6 @@
-"""Materialize the real partitioned asset graph including dbt model/test events."""
+"""
+Materialize the real partitioned asset graph including dbt model/test events.
+"""
 
 import os
 

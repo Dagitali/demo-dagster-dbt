@@ -42,7 +42,7 @@ asset selection BetaWarning was emitted; the actual run completed successfully.
 
 ## Limits of This Verification
 
-CI configuration is provided, but GitHub-hosted CI was not run. Interactive web
+The original verification preceded hosted CI; subsequent results are below. Interactive web
 servers and persistent scheduler daemons were not exercised. Live HTTP access
 can change; NWS retention limits historical replay and missing values remain
 explicit. No BTS actual-delay ingestion or FAA/OpenSky integration is implemented.
@@ -66,3 +66,21 @@ The smoke passed three dbt models and 13 data tests. All-file pre-commit hooks
 and explicit comparisons against both sibling checkouts passed before push.
 These results do not claim that hosted branch-protection rules were configured.
 Review the PR Actions checks for hosted results; repositories remain private.
+
+## Popo Make Architecture Validation — 2026-12-02
+
+The root now follows Popo's variables/include/project-target layout. Reusable
+rules live in `.make/common.mk`, `.make/python.mk` and `.make/policy.mk`.
+Each phony target has its own adjacent PHONY declaration and help description.
+Common/policy files are unchanged copies; Python exposes three root-configurable
+commands for frozen uv setup, dependency checking and PATH-safe hook installation.
+Pinned source/adopted hashes and the adaptation are in `.make/upstream.json`.
+
+A fresh clone passed `make install`, the quality gate with 36 tests, and an
+ordinary commit through installed hooks. The actual fixture pipeline passed;
+Dagster was explicitly checked without uv run after aligning subprocess PATH with
+the managed environment. Focused Make tests cover help discovery, default read-only
+checks, date overrides, setup lock usage, rejected unsafe environments, adjacent
+PHONY declarations and failure propagation. Shared Make includes and manifests
+match across all three demos. Local upstream checks also verified the source bytes
+against Popo's recorded Git revision. CI validates local provenance offline.
