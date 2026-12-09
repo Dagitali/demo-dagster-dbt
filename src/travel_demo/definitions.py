@@ -26,9 +26,6 @@ PARTITIONS = DailyPartitionsDefinition(start_date='2026-11-28', timezone='UTC')
 PROJECT = ROOT / 'dbt'
 # Run `travel-demo parse` first; importing definitions never downloads or runs dbt.
 MANIFEST = PROJECT / 'target/manifest.json'
-WAREHOUSE = Path(
-    os.environ.get('TRAVEL_WAREHOUSE', str(ROOT / 'data/travel.duckdb'))
-).resolve()
 
 
 @asset(partitions_def=PARTITIONS, retry_policy=RetryPolicy(max_retries=2, delay=5))
@@ -110,7 +107,10 @@ def weather_models(
     Exception
         If the dbt invocation or event translation fails.
     """
-    with writer_lock(WAREHOUSE):
+    selected = Path(
+        os.environ.get('TRAVEL_WAREHOUSE', str(ROOT / 'data/travel.duckdb'))
+    ).resolve()
+    with writer_lock(selected):
         restore(Path(weather_snapshot))
         yield from dbt.cli(
             ['build', '--vars', '{"partition_date": "' + context.partition_key + '"}'],
