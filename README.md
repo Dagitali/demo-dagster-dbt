@@ -110,3 +110,5 @@ See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
 
 The prepared [0.1.5 release](docs/releases/v0.1.5.md) awaits maintainer review;
 this record does not indicate a published release.
+
+See [shared dbt ownership and setup](docs/SHARED_DBT.md).
