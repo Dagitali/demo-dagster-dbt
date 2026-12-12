@@ -25,7 +25,7 @@ Earlier snapshots below describe their execution date, including the old bundle
 transport; current setup and ownership are in [shared dbt setup](SHARED_DBT.md).
 
 
-## Hosted Dependency Audit Blocker
+## Hosted Dependency Audit History
 
 On 2026-12-11, hosted audit run
 [48913613123](https://github.com/Dagitali/demo-dagster-dbt/actions/runs/48913613123)
@@ -33,9 +33,13 @@ reported four advisories against transitive `orjson==3.13.0`, required by
 `dagster-dbt==0.29.31`: PYSEC-2026-4403, PYSEC-2026-4404, PYSEC-2026-4405
 and PYSEC-2026-4406. The retained JSON report lists no fixed versions.
 [The public disclosure](https://www.openwall.com/lists/oss-security/2026/12/11/1)
-also reports no patched upstream release. No advisory exclusion or dependency
-substitution was added. This existing dependency is separate from the SQL Git
-package migration and remains a merge/release blocker requiring remediation.
+also reports no patched upstream release. This historical failure is addressed
+by [security remediation PR #23](https://github.com/Dagitali/demo-dagster-dbt/pull/23)
+and the same fix on this feature branch: the original distribution is replaced
+with pinned meteorjson and its compatibility shim. No advisory is ignored.
+See [JSON backend security](JSON_BACKEND.md) for the exact metadata compatibility
+exception, validation and the May 2027 exit plan. Review current hosted checks
+before merging; this historical audit failure does not describe the updated lock.
 
 
 ## Historical Execution Snapshots
