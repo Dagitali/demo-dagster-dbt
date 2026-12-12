@@ -51,12 +51,14 @@ uv run --no-sync dagster dev -m travel_demo.definitions
 ```
 
 Native `dagster-dbt` assets stream dbt model materializations and test results.
-The source metadata maps `raw.weather` to the `raw_weather` upstream asset.
+The consumer translator maps `raw.weather` to `weather_snapshot`. That asset
+stages immutable input; the dbt asset restores it and builds under one lock.
 Daily UTC partitions begin 2026-11-28. Materialize a selected day or request a
 partition range in the UI; only dates in provider retention are live-backfillable.
 Use the common sequential CLI for the simplest safe backfill. The 06:00 UTC
 schedule should target the previous complete day; launch daemon only after
-setting Dagster run queue max_concurrent_runs=1 (DuckDB single writer).
+setting Dagster run queue max_concurrent_runs=1. Warehouse locking also protects
+publication against cooperating CLI writers.
 `TRAVEL_FIXTURE=1` explicitly opts into synthetic smoke inputs.
 Definitions require a parsed manifest; rerun parse after changing dbt models.
 
@@ -70,7 +72,7 @@ uv run --no-sync travel-demo backfill --date 2026-11-28 --end 2026-11-29 --fixtu
 uv run --no-sync travel-demo build --date 2026-11-29         # recover failed dbt step
 ```
 
-Serialize all writers. Fixtures replace live data for the same date: use separate
+Cooperating CLI and scheduler writers use a warehouse-scoped lock. Fixtures replace live data for the same date: use separate
 `TRAVEL_WAREHOUSE` paths when comparing them. Audits append on successful replays;
 fact counts remain stable. Tests use temporary warehouses and include actual dbt
 builds, corrections, deletion reconciliation, failures and multi-day preservation.
