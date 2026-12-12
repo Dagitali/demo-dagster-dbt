@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-No additional changes recorded.
+- Replace vulnerable transitive orjson with pinned meteorjson and its startup
+  compatibility extra; remove the original distribution from the locked graph.
+- Verify backend identity, the exact reviewed metadata substitution and all
+  other installed dependency compatibility in setup, hooks and CI.
+- Keep the full advisory audit enabled; document the May 2027 bridge exit date.
 
 ## [0.1.6] - 2026-12-09
 

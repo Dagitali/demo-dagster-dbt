@@ -20,8 +20,12 @@ jobs:
           version: '0.13.13'
           python-version: '3.13'
       - name: Validate Dependency Sources Before Installation
-        run: uv run --no-project --python 3.13 python scripts/check_supply_chain.py
+        run: |
+          uv run --no-project --python 3.13 python scripts/check_supply_chain.py
+          uv run --no-project --python 3.13 python scripts/check_json_backend.py --metadata-only
       - run: uv sync --locked
+      - name: Verify Patched JSON Backend and Environment
+        run: .venv/bin/python scripts/check_json_backend.py
       - name: Expose locked tools
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
       - id: popo
