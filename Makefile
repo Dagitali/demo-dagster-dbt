@@ -44,6 +44,10 @@ DEMO_DATE ?= 2026-11-29
 BACKFILL_START ?= 2026-11-28
 BACKFILL_END ?= 2026-11-29
 
+# Dagster-only temporary JSON security bridge.
+CHECK_TARGETS += json-backend-check
+PRE_COMMIT_CHECK_TARGETS += json-backend-check
+
 ### Python ###
 
 UV ?= uv
@@ -65,7 +69,7 @@ DBT_INSTALL_COMMAND ?= $(PYTHON) scripts/check_dbt_package.py --metadata-only &&
 ### Installation ###
 
 DEV_INSTALL_COMMAND ?= "$(VENV_PYTHON)" scripts/check_supply_chain.py && UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked && $(DBT_INSTALL_COMMAND)
-DEV_CHECK_COMMAND ?= $(UV) pip check --python "$(VENV_PYTHON)"
+DEV_CHECK_COMMAND ?= "$(VENV_PYTHON)" scripts/check_json_backend.py
 HOOK_INSTALL_COMMAND ?= $(PYTHON) -m travel_demo.hooks
 
 include .make/common.mk .make/python.mk .make/policy.mk
@@ -92,6 +96,10 @@ lock-check: ## Reject stale project locks offline without modifying them
 .PHONY: check-pre-push
 check-pre-push: check ## Run smoke only after the offline quality gate succeeds
 	+$(MAKE) $(CHECK_MAKE_FLAGS) smoke
+
+.PHONY: json-backend-check
+json-backend-check: ## Verify the patched JSON backend and installed compatibility
+	$(PYTHON) scripts/check_json_backend.py
 
 .PHONY: typecheck
 typecheck: ## Check strict core types using pyproject.toml

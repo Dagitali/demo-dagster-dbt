@@ -9,6 +9,8 @@ JFK (KJFK), Newark (KEWR). Python ingestion, DuckDB, dbt and Dagster.
 Same data contract, SQL, fixtures and common tests as the sibling demo.
 No corporate travel records or actual delay claims. No cloud account or API key required.
 
+See [JSON backend security and the temporary compatibility bridge](docs/JSON_BACKEND.md).
+
 ## Quick Start
 
 Prerequisite: [uv](https://docs.astral.sh/uv/) and Python 3.13 (uv can provision it).

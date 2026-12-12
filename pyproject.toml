@@ -15,6 +15,7 @@ dependencies = [
   "duckdb>=1.4,<3",
   "requests>=2.32,<3",
   "dbt-duckdb>=1.9,<2",
+  "meteorjson[orjson]==3.13.0",
   "dagster>=1.12,<2",
   "dagster-dbt>=0.28,<1",
   "dagster-webserver>=1.12,<2",
@@ -137,3 +138,8 @@ workflow-globs = [".github/workflows/*.yml"]
 manifests = [".make/upstream.json"]
 include = [".make/*.mk"]
 require-pinned = true
+
+# Temporary compatibility bridge; review before May 31, 2027.
+[tool.uv]
+exclude-dependencies = ["orjson"]
+constraint-dependencies = ["meteorjson-orjson==0.1.0"]
