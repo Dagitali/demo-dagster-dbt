@@ -31,3 +31,10 @@ repos:
         language: system
         pass_filenames: false
         stages: [pre-push]
+      - id: json-backend
+        name: Patched JSON backend and environment check
+        entry: make json-backend-check
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
