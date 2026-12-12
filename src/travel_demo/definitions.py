@@ -3,11 +3,12 @@ Partitioned raw asset and native dbt model assets with streamed test results.
 """
 
 import os
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from typing import Any
 
 from dagster import (
     AssetExecutionContext,
+    AssetKey,
     DailyPartitionsDefinition,
     Definitions,
     MaterializeResult,
@@ -16,7 +17,7 @@ from dagster import (
     build_schedule_from_partitioned_job,
     define_asset_job,
 )
-from dagster_dbt import DbtCliResource, dbt_assets
+from dagster_dbt import DagsterDbtTranslator, DbtCliResource, dbt_assets
 
 from travel_demo.pipeline import ROOT, ingest, warehouse
 
@@ -52,8 +53,32 @@ def raw_weather(context: AssetExecutionContext) -> MaterializeResult:
     return MaterializeResult(metadata=result)
 
 
+class TravelTranslator(DagsterDbtTranslator):
+    """Map the neutral raw source to the consumer ingestion asset."""
+
+    def get_asset_key(
+        self: 'TravelTranslator', dbt_resource_props: Mapping[str, Any]
+    ) -> AssetKey:
+        """Resolve raw source lineage within the consumer graph.
+
+        Parameters
+        ----------
+        dbt_resource_props : Mapping[str, Any]
+            Parsed dbt resource properties.
+
+        Returns
+        -------
+        AssetKey
+            Consumer ingestion key for sources, or the default model key.
+        """
+        if dbt_resource_props['resource_type'] == 'source':
+            return AssetKey(['raw_weather'])
+        return super().get_asset_key(dbt_resource_props)
+
+
 @dbt_assets(
     manifest=MANIFEST,
+    dagster_dbt_translator=TravelTranslator(),
     partitions_def=PARTITIONS,
     retry_policy=RetryPolicy(max_retries=2, delay=5),
 )

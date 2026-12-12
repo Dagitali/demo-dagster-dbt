@@ -28,10 +28,12 @@ jobs:
         run: .venv/bin/python scripts/check_json_backend.py
       - name: Expose locked tools
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Install and Verify Pinned Git dbt Package
+        run: make dbt-deps
       - id: popo
         run: make guardrails
       - name: Offline quality and contract checks
-        run: make supply-chain lint typecheck docs-check parity test
+        run: make supply-chain dbt-package-check lint typecheck docs-check parity test
       - name: Real fixture pipeline smoke
         run: make smoke
 

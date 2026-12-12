@@ -51,3 +51,8 @@ The three demos currently carry matching dbt models/tests and fixture contracts.
 ETLPlus uses its published client and transform APIs in its own demo; Airflow
 and Dagster retain their domain-specific requests adapter. See each project's
 source and dependency policy for the current installed baseline.
+
+## Shared Transformations
+
+Models and SQL tests now come from the pinned [shared package](SHARED_DBT.md).
+The consumer owns its profile and orchestration rather than editable SQL copies.
