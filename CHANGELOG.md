@@ -10,6 +10,8 @@
 
 ## [0.2.0] - 2026-12-09
 
+- Add checksum-verified, source-preserving offline replay and legacy audit export.
+- Expose stage/replay CLI commands, raw-only recovery and portable manifests.
 - Serialize warehouse operations across CLI and schedulers with bounded waits.
 - Stage immutable snapshots and publish raw/dbt under one reentrant writer lock.
 - Consume the shared dbt package at a reviewed commit with verified source bytes.
