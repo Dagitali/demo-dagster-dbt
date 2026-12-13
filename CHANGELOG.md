@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Capture the installed uv executable directory in generated Git hooks so GUI
+  commits do not depend on shell activation or the caller's uv search path.
+- Verify native-PATH Git commits in fresh default/alternate environments and
+  cover quoted uv paths and missing-tool setup errors.
+
 - Replace vulnerable transitive orjson with pinned meteorjson and its startup
   compatibility extra; remove the original distribution from the locked graph.
 - Verify backend identity, the exact reviewed metadata substitution and all

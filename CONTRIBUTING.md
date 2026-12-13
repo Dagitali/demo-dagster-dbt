@@ -50,10 +50,18 @@ headings. Keep local links and heading anchors valid after documentation edits.
 
 ## Fresh-Clone and Hook Validation
 
-Run `make install` followed by `make hooks`. The installer adds the clone's
-locked tool directory to each generated hook's PATH. Ordinary Git commits then
-work without activating the virtual environment. Reinstall hooks if you move
-the clone. The generated files live under Git metadata and are not committed.
+Run `make install` followed by `make hooks` from a shell where uv is available.
+Following the tool-discovery pattern used by the Airflow demo's bootstrap,
+the installer locates uv and captures its executable directory alongside the
+selected environment's bin directory in each generated hook's PATH. GUI Git
+commits then work without shell activation or an inherited uv search path.
+Installation fails early if uv cannot be found. Reinstall with `make hooks`
+after moving the clone, environment or uv installation. Generated hooks live
+under Git metadata and are not committed.
+
+Fresh-clone bootstrap exercises actual commits with only the native system
+PATH in both default and alternate environments. Unit regressions also execute
+both generated hook types with quoted tool paths and verify missing-uv errors.
 
 Use `make test-unit` for isolated contracts/CLI tests and `make test-integration`
 for local database/dbt integration. `make check-pre-push` adds the actual
