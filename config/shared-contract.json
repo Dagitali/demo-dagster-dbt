@@ -20,7 +20,7 @@
     "tests/unit/test_validation_regressions.py": "d63855aba06109451d6a80add5231c7326d417d3ce8c19d1a2cf756a2ed05032",
     "scripts/check_supply_chain.py": "50c6f10e075cdf45e715d44a7cf3b6fb670c8640039f372d429a1a8c5083171d",
     "tests/unit/test_supply_chain.py": "4b7cf311290bcefc7b3443991bcda05a7456a13666bcc6742c04937609091792",
-    ".github/workflows/dependencies.yml": "e219e44c04349aec794be816bb7856550165b24995ae4ca5391d887275992560",
+    ".github/workflows/dependencies.yml": "ae4f4f7c1c4a18115ab0c64a5f3e97b3b40d5dba3438c4c4cc1dbd436df736ea",
     "docs/DEPENDENCIES.md": "90a1a8bd1cc4db820ced0e5bda80503b3be761304c2ed2d0bda940d60c3fb50f",
     "tests/integration/test_dbt.py": "637327f8c438145e69737c56f84580c1a27730efaf69ca313aedee98f0f00717",
     "tests/integration/test_recovery.py": "4eb1389a17b9a89286c0ea5e4d6c8bd3690143daa0421ee5441a10a635093339",
