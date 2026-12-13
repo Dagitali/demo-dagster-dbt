@@ -2,14 +2,18 @@
 
 ## Unreleased
 
+No additional changes recorded.
+
+## [0.2.0] - 2026-12-13
+
+- Restore missing historical release records and verified tag provenance; index all version records.
 - Replace vulnerable transitive orjson with pinned meteorjson and its startup
   compatibility extra; remove the original distribution from the locked graph.
 - Verify backend identity, the exact reviewed metadata substitution and all
   other installed dependency compatibility in setup, hooks and CI.
 - Keep the full advisory audit enabled; document the May 2027 bridge exit date.
-
-## [0.2.0] - 2026-12-09
-
+- Refresh the reviewed dependency-workflow checksum after the setup-uv 10.4.2 upgrade.
+- Finalize upgrade, JSON compatibility, rollback and release validation documentation.
 - Add checksum-verified, source-preserving offline replay and legacy audit export.
 - Expose stage/replay CLI commands, raw-only recovery and portable manifests.
 - Serialize warehouse operations across CLI and schedulers with bounded waits.
@@ -50,8 +54,8 @@
 - Add a review-only release record and the GitFlow release integration procedure.
 - Preserve CLI commands, warehouse/data contracts, models and risk interpretation.
 
-This entry describes a prepared candidate, not an existing tag or publication.
-See [release preparation](docs/releases/v0.1.5.md).
+This entry preserves the original preparation scope. See [release preparation] and the
+[release archive] for the independently verified existing tag and its evidence limits.
 
 ## 0.1.4 and Earlier
 
@@ -74,3 +78,6 @@ historical baseline and are not newly introduced by 0.1.5.
 - Refresh hosted CI evidence without changing historical local test records.
 - Add pinned local guardrails and typed NumPy ingestion contracts.
 - Enforce offline CI, dependency updates and shared contract drift checks.
+
+[release archive]: docs/releases/README.md
+[release preparation]: docs/releases/v0.1.5.md

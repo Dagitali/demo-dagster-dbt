@@ -32,9 +32,9 @@ names and test counts describe their dated snapshots, not current routing.
 
 The 2026-12-02 audit recorded HTTP 403 for private branch protection and HTTP 404
 for private vulnerability reporting. These historical results are not a live
-settings guarantee. Before publication, confirm plan support, required checks,
-review rules, reporting availability and a monitored private reporting contact.
-No such settings are changed by this validation-only feature pass.
+settings guarantee. The repository is now public. Before release, confirm required
+checks, workflow-compatible review rules, reporting availability and a private reporting channel.
+This release preparation changes no hosted setting. See [release evidence] for dated observations.
 
 ## Released Tooling Baseline
 
@@ -44,3 +44,5 @@ markdown-it-py >=4.3.0,<5. The earlier Popo PR #16 dependency is historical;
 this candidate no longer depends on an unreleased review commit.
 
 See [dependency policy](DEPENDENCIES.md) for origin checks and advisory CI.
+
+[release evidence]: VERIFICATION.md#release-020-preparation

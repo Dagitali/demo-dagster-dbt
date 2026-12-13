@@ -57,13 +57,22 @@ are intentionally outside its quality/release contract.
 
 ## GitFlow Release Preparation
 
-Start `release/0.1.5` from the reviewed develop baseline and open a release PR
-into main. Keep release work limited to approved patch fixes, version metadata,
-changelog entries and release evidence. The version-specific record is
-[release 0.1.5](releases/v0.1.5.md).
+Prepare `release/MAJOR.MINOR.PATCH` from the reviewed develop baseline and open a release PR into
+main for scope and validation review. Limit preparation to approved fixes, consistent metadata,
+final changelog/release notes and evidence. The [release archive] indexes version-specific records;
+[release 0.2.0] describes this minor release.
 
-Review and successful CI do not authorize merging, tagging, publication or a
-visibility change. Each action requires explicit maintainer authorization.
-After an authorized main integration, synchronize the approved release changes
-back into develop through a reviewed PR. Do not finish the GitFlow release or
-create a tag while the candidate is awaiting review.
+Final-form wording uses an explicit release date and delivered behavior without claiming that a
+tag or publication already exists. Review successful checks on the exact release head before
+finishing it. No document or passing CI authorizes an automatic merge, tag or publication.
+
+The maintainer's VS Code GitFlow extension workflow may finish an explicitly approved release
+locally: merge into main, create the annotated tag and merge back into develop, then push the
+completed branches/tag using the usual workflow. A release PR can be the review record for that
+local integration; do not finish the same release a second time through a competing merge path.
+Local hooks and post-push CI remain enabled. Hosted protections must be compatible with the chosen
+maintainer workflow; do not impose administrator-enforced PR-only delivery without authorization.
+This preparation does not finish GitFlow, push main/develop, create a tag or publish a release.
+
+[release archive]: releases/README.md
+[release 0.2.0]: releases/v0.2.0.md

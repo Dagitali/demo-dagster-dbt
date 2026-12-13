@@ -116,9 +116,13 @@ rate. `make demo` demonstrates one day and `make backfill` demonstrates two.
 
 See [dependency policy and advisory checks](docs/DEPENDENCIES.md).
 
-See [release records](docs/releases/README.md) for historical preparation and
-current candidate scope. Candidate records do not authorize publication.
+See the [v0.2.0 release notes] for delivered features, compatibility, upgrades and recovery,
+and the [release archive] for version history and tag provenance. After pulling changes, run
+`make install` before `make check`: generated dbt dependencies are installed explicitly.
 
 See [shared dbt ownership and setup](docs/SHARED_DBT.md).
 
 See [offline archive replay and writer locking](docs/REPLAY.md).
+
+[release archive]: docs/releases/README.md
+[v0.2.0 release notes]: docs/releases/v0.2.0.md

@@ -1,4 +1,36 @@
-# Local Verification — 2026-12-01
+# Verification History
+
+These dated observations describe specific revisions. Historical test counts and candidate status
+are not current-checkout guarantees. The original execution record is dated December 1, 2026;
+later observations retain their own dates.
+
+## Release 0.2.0 Preparation
+
+On December 13, 2026, the release branch was prepared from reviewed develop commit
+`626f35f0095c66267d09f2a4429722ca7415dceb` with final-form 0.2.0 documentation. The
+[reviewed baseline CI] passed before this documentation pass; those results belong to that baseline.
+No tag or publication follows from this documentation. Python metadata, the local lock entry and the dbt wrapper already report 0.2.0.
+
+Existing annotated tags v0.0.0 through v0.1.6 were independently checked against their target
+commits, annotation timestamps, scoped diffs and tagged metadata. Six missing records, an archive
+index and a reusable template were restored. Preparation narratives for v0.1.5/v0.1.6 retain their
+historical context and now include verified existing-tag provenance. No historical pipeline was
+rerun and no new historical test or publication result is claimed.
+
+The repository is public. API reads on this date reported private vulnerability reporting disabled
+and main unprotected. These are observations, not guarantees of later settings; this release task
+does not change reporting, rules or visibility. Maintainers must confirm their private reporting
+channel and workflow-compatible rules before delivery.
+
+Release validation covers explicit locked setup, patched JSON backend identity, installed shared
+dbt bytes, metadata/lock integrity, Markdown links/headings, shared-contract consistency, tests,
+the actual Dagster fixture pipeline and fresh default/alternate hook environments. Exact commands,
+completed results and any pending checks belong to the release PR into main. This preparation section
+does not predeclare results for the new release head. The pinned shared package and all runtime
+contracts remain unchanged; only reviewed release-document hashes are refreshed.
+
+No new feature branch or direct main/develop commit is used for this preparation. The maintainer
+can use the approved GitFlow extension finish workflow later, with explicit authorization.
 
 ## Shared dbt Git Package Verification
 
@@ -207,3 +239,6 @@ Fresh-clone and hosted results are recorded in the feature PRs. All changes
 remain candidates for review into develop; no merge, tag or publication follows
 from these local results. The shared bundle pins its exact review commit;
 review the upstream shared-package PR before its consumers.
+
+
+[reviewed baseline CI]: https://github.com/Dagitali/demo-dagster-dbt/actions/runs/49126068637

@@ -1,17 +1,31 @@
+<!--
+SECURITY.md
+demo-dagster-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Private reporting guidance and the educational support boundary.
+
+Maintainer Notes
+- Keep release scope aligned with reviewed source and committed metadata.
+- Preserve historical provenance and separate validation from publication.
+-->
+
 # Security
 
-This educational source-checkout demo has no production security SLA.
-GitHub private vulnerability reporting is a public-repository feature and cannot
-be verified while this repository remains private. Before public visibility,
-maintainers must enable it and verify the Report a Vulnerability form. Until
-then, do not post vulnerability details or credentials in public issues.
+This public educational source-checkout demo has no production security SLA. Keep credentials,
+personal records and vulnerability details out of public issues, discussions and pull requests.
 
-The repository administrator is [djrlj694](https://github.com/djrlj694). The
-Dagitali organization profile currently lists no reporting email. A monitored
-private contact must be confirmed before publication; no email is invented here.
-For existing private collaborators, use an already established private channel
-to coordinate a report. A public GitHub profile link is not a private inbox.
+Use a repository-maintainer-confirmed private channel for sensitive reports. If the [security
+advisories] page offers private vulnerability reporting, use that form. If it does not, establish a
+private channel before sharing details; a public profile is not a private inbox and no email is
+implied by this policy. Reports should identify affected revisions, impact and reproduction using
+synthetic inputs, with secrets removed from logs and attachments.
 
-Reports should identify affected revisions, impact and reproduction with
-synthetic inputs. Keep secrets and personal records out of source and logs.
-See [publication requirements](docs/PUBLICATION.md) for hosted settings blockers.
+Maintainers own private-report monitoring and notification delivery. Verify reporting availability
+before advertising a contact route; release documentation alone does not enable hosted settings.
+See the [release policy] for validation and delivery responsibilities. This policy promises no
+response deadline, backport window or supported-security-release matrix.
+
+[release policy]: docs/PUBLICATION.md
+[security advisories]: https://github.com/Dagitali/demo-dagster-dbt/security/advisories
