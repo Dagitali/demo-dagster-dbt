@@ -17,6 +17,10 @@ The workflow YAML and Make recipes are authoritative for automation.  This map e
 it does not establish hosted branch protections or authorize publication.
 
 - [Workflow Overview](#workflow-overview)
+- [CI](#ci)
+- [Security Checks](#security-checks)
+- [Disposable Installation Test](#disposable-installation-test)
+- [How the Workflows Interact](#how-the-workflows-interact)
 - [Required Checks and Local Validation](#required-checks-and-local-validation)
 - [Release Boundary](#release-boundary)
 
@@ -27,11 +31,44 @@ it does not establish hosted branch protections or authorize publication.
 | [CI] | Push and pull request | Locked setup, policy/quality checks, real fixture pipeline and fresh-clone hook bootstrap |
 | [Dependency Audit] | Dependency-related PRs, integration pushes, weekly schedule and manual dispatch | Audit locked registry versions in an isolated tool environment and retain reports |
 
-Bootstrap exercises default and alternate environments, all-file hooks and ordinary Git commits, and
-checks that metadata and lockfiles remain unchanged.  Setup requires dependency network access;
-fixture tests and smoke do not require a live travel/weather API.  The advisory service is a
-separate network dependency.  See [dependency policy] for exclusions and failure behavior, and
-inspect workflow YAML for exact filters, permissions and retention.
+## CI
+
+The `local-pipeline` job runs on Ubuntu with Python 3.13.  It validates dependency origins and JSON
+backend metadata before locked installation, verifies the installed backend and explicitly installs
+the pinned dbt package.  Repository guardrails run before the remaining quality, contract and test
+checks, followed by the real Dagster fixture smoke pipeline.
+
+Both CI jobs use a checkout with persisted credentials disabled.  Remote actions are pinned to full
+commit SHAs, and the workflow grants read access to repository contents.  Setup downloads
+dependencies; the fixture tests and smoke require no live travel/weather API.
+
+## Security Checks
+
+[Dependency Audit] exports locked registry requirements after source validation, installs its
+auditor in an isolated locked environment and queries public advisories without automatic fixes.
+Advisory queries require network access and disclose package names and versions to the advisory
+service.  The workflow attempts to retain its JSON report even after failure, with a 14-day
+retention period.  An audit that fails before producing a report may have no artifact.
+
+See [dependency policy] for exclusions and failure behavior.  Inspect workflow YAML for exact path
+filters and permissions; this audit is not triggered for every documentation-only pull request.
+
+## Disposable Installation Test
+
+The `bootstrap` job invokes `scripts/check_bootstrap.py` independently of `local-pipeline`.  It
+exercises fresh-clone setup with default and alternate environments, all-file hooks and ordinary Git
+commits, and checks that metadata and lockfiles remain unchanged.  It validates source-checkout
+installation and hook behavior; it does not establish a wheel or published-package contract.
+
+## How the Workflows Interact
+
+The two CI jobs report independently; one passing job does not replace the other.  Dependency Audit
+has its own path filters, integration-branch triggers, weekly schedule and manual dispatch, so its
+absence from a particular PR does not establish an advisory pass.  Offline fixture validation and
+network-dependent advisory checks provide different evidence for the selected revision.
+
+Consult the [workflow YAML][CI] for job ordering and the [branch-protection guide] for hosted
+requirements.  Workflow definitions alone do not establish that GitHub enforces their results.
 
 ## Required Checks and Local Validation
 

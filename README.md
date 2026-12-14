@@ -33,6 +33,9 @@ actual delay claims.  No cloud account or API key required.
 - [License](#license)
 - [Contributing](#contributing)
 - [Documentation](#documentation)
+  - [User Documentation](#user-documentation)
+  - [Community Health](#community-health)
+  - [Maintainer Docs](#maintainer-docs)
 
 ## Requirements
 
@@ -158,17 +161,46 @@ the [agent instructions].
 
 ## Documentation
 
-Use [Design] for reusable constraints and compatibility tradeoffs alongside [Architecture].
-[Developer onboarding], [Learnings] and [References] provide shared orientation and background;
-apply the prerequisites and commands in this project's [contributing guide].
+### User Documentation
 
-Use [engineering guidance], the [Release playbook] and [Testing guide] for reusable procedures.
-Local commands and authorization remain in the [contributing guide].
+- [Documentation index]: Maintained guides, scope and documentation validation.
+- [Configuration reference]: Environment settings, command flags and path rules.
+- [Architecture] and [Design]: Component ownership, interfaces and compatibility tradeoffs.
+- [scenario walkthrough]: Data grain, units and interpretation.
+- [source evaluation]: Provider access, retention and source limitations.
+- [shared dbt setup]: External SQL ownership, installation and verification.
+- [archive replay]: Recovery from retained inputs.
+- [References]: Shared background and canonical tooling sources.
 
-Use the [Documentation index] to choose a maintained guide.  The [source evaluation],
-[shared dbt setup] and [archive replay] explain source selection, SQL ownership and recovery.  See
-the [changelog] and [release archive] for version-specific scope and upgrades.  Current package pins
-belong in committed metadata rather than copied setup policy.
+### Community Health
+
+- [Contributing guide]: Development workflow, quality gates and review expectations.
+- [Security policy]: Sensitive reporting and validation limits.
+- [Support guide]: Supported surfaces, maintenance boundaries and reproducible reports.
+
+Keep credentials, private records and vulnerability details out of public reports.  This project's
+support and security policies define the applicable reporting channels.
+
+### Maintainer Docs
+
+Shared engineering procedures and blank templates live in Dagitali Engineering; see the
+[engineering guidance] for shared sources and retained local authority.
+
+- [Developer onboarding]: Shared orientation; apply this project's setup in the
+  [contributing guide].
+- [Test layout]: Test discovery, fixtures and artifact boundaries.
+- [Testing guide]: Reusable testing procedures; use the [project testing guide] for local commands.
+- [Agent instructions]: Repository rules for automated contributors.
+- [Workflow map]: CI responsibilities, triggers and publication boundaries.
+- [Learnings]: Shared tooling diagnosis and recovery guidance.
+- [Branch protection]: Integration routing and hosted-setting boundaries.
+- [Changelog]: Version-specific change history.
+- [Release archive]: Scope, upgrades and evidence for each recorded version.
+- [Release policy]: Candidate validation and GitFlow routing.
+- [Release checklist]: Preparation and separately authorized delivery operations.
+- [Release playbook]: Reusable release evidence and closeout guidance.
+
+Current package pins belong in committed metadata rather than copied setup policy.
 
 [Python support]: #requirements
 [agent instructions]: AGENTS.md
@@ -191,6 +223,7 @@ belong in committed metadata rather than copied setup policy.
 [archive replay]: docs/REPLAY.md
 [shared dbt setup]: docs/SHARED_DBT.md
 [source evaluation]: docs/SOURCES.md
+[project testing guide]: docs/TESTING.md
 [engineering guidance]: docs/engineering.md
 [release archive]: docs/releases/README.md
 [uv]: https://docs.astral.sh/uv/
