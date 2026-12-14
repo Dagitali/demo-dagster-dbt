@@ -1,4 +1,21 @@
+<!--
+REPLAY.md
+demo-dagster-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Archive Replay and Writer Locking.
+
+Maintainer Notes
+- Verify behavior against executable sources; preserve project-specific contracts and evidence.
+- Keep reference definitions at the bottom, sorted by destination and then label.
+-->
+
 # Archive Replay and Writer Locking
+
+- [Capture and Replay](#capture-and-replay)
+- [Validation and Provenance](#validation-and-provenance)
+- [Local Writer Coordination](#local-writer-coordination)
 
 ## Capture and Replay
 

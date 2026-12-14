@@ -1,9 +1,27 @@
+<!--
+SHARED_DBT.md
+demo-dagster-dbt/docs
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Shared dbt Package.
+
+Maintainer Notes
+- Verify behavior against executable sources; preserve project-specific contracts and evidence.
+- Keep reference definitions at the bottom, sorted by destination and then label.
+-->
+
 # Shared dbt Package
+
+- [Ownership and Installation](#ownership-and-installation)
+- [Offline Verification](#offline-verification)
+- [Reviewed Updates](#reviewed-updates)
+- [Stable Contracts](#stable-contracts)
 
 ## Ownership and Installation
 
 Models and SQL tests are owned by the public
-[demo-dbt-travel](https://github.com/Dagitali/demo-dbt-travel) repository.
+[demo-dbt-travel] repository.
 Each consumer keeps ingestion, profiles, orchestration and warehouse settings.
 Consumer v0.2.0 uses shared package v0.1.5; these versions are independent.
 
@@ -51,3 +69,5 @@ override the shared fact model's incremental materialization. Dagster source
 keys remain in its translator; explicit parse rebuilds the generated manifest.
 The shared package owns all reusable SQL; consumers have no local model or test
 copies and do not depend on a sibling checkout path.
+
+[demo-dbt-travel]: https://github.com/Dagitali/demo-dbt-travel
