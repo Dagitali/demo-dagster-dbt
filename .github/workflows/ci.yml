@@ -15,19 +15,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           version: '0.13.13'
           python-version: '3.13'
       - name: Validate Dependency Sources Before Installation
-        run: uv run --no-project --python 3.13 python scripts/check_supply_chain.py
+        run: |
+          uv run --no-project --python 3.13 python scripts/check_supply_chain.py
+          uv run --no-project --python 3.13 python scripts/check_json_backend.py --metadata-only
       - run: uv sync --locked
+      - name: Verify Patched JSON Backend and Environment
+        run: .venv/bin/python scripts/check_json_backend.py
       - name: Expose locked tools
         run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Install and Verify Pinned Git dbt Package
+        run: make dbt-deps
       - id: popo
         run: make guardrails
       - name: Offline quality and contract checks
-        run: make supply-chain lint typecheck docs-check parity test
+        run: make supply-chain dbt-package-check lint typecheck docs-check parity test
       - name: Real fixture pipeline smoke
         run: make smoke
 
@@ -38,7 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           version: '0.13.13'
           python-version: '3.13'

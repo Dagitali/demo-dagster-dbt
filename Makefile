@@ -28,7 +28,7 @@
 
 DEFAULT_TARGET ?= check
 CHECK_MAKE_FLAGS ?= --no-print-directory
-CHECK_TARGETS ?= lock-check supply-chain lint typecheck self-check docs-check parity test
+CHECK_TARGETS ?= lock-check supply-chain dbt-package-check lint typecheck self-check docs-check parity test
 FORMAT_TARGETS ?= format-python
 FORMAT_CHECK_TARGETS ?= format-python-check
 LINT_TARGETS ?= lint-python
@@ -39,10 +39,15 @@ HELP_TARGET_WIDTH ?= 22
 
 PROJECT_TOOLS_MODULE ?= popo
 SELF_CHECK_COMMAND ?= $(PROJECT_TOOLS_COMMAND) check-all --profile guardrails
-PRE_COMMIT_CHECK_TARGETS ?= lock-check supply-chain lint self-check docs-check
+PRE_COMMIT_CHECK_TARGETS ?= lock-check supply-chain dbt-package-check lint self-check docs-check
+REPLAY_MANIFEST ?=
 DEMO_DATE ?= 2026-11-29
 BACKFILL_START ?= 2026-11-28
 BACKFILL_END ?= 2026-11-29
+
+# Dagster-only temporary JSON security bridge.
+CHECK_TARGETS += json-backend-check
+PRE_COMMIT_CHECK_TARGETS += json-backend-check
 
 ### Python ###
 
@@ -60,10 +65,12 @@ INTEGRATION_TEST_PATH ?= tests/integration
 PYTHON_FORMAT_PATHS ?= .
 TRAVEL_DEMO ?= $(PYTHON) -m travel_demo.pipeline
 
+DBT_INSTALL_COMMAND ?= $(PYTHON) scripts/check_dbt_package.py --metadata-only && "$(PYTHON_TOOL_BIN)/dbt" deps --project-dir dbt && $(PYTHON) scripts/check_dbt_package.py
+
 ### Installation ###
 
-DEV_INSTALL_COMMAND ?= "$(VENV_PYTHON)" scripts/check_supply_chain.py && UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked
-DEV_CHECK_COMMAND ?= $(UV) pip check --python "$(VENV_PYTHON)"
+DEV_INSTALL_COMMAND ?= "$(VENV_PYTHON)" scripts/check_supply_chain.py && UV_PROJECT_ENVIRONMENT="$(VENV_ROOT)" $(UV) sync --locked && $(DBT_INSTALL_COMMAND)
+DEV_CHECK_COMMAND ?= "$(VENV_PYTHON)" scripts/check_json_backend.py
 HOOK_INSTALL_COMMAND ?= $(PYTHON) -m travel_demo.hooks
 
 include .make/common.mk .make/python.mk .make/policy.mk
@@ -91,6 +98,10 @@ lock-check: ## Reject stale project locks offline without modifying them
 check-pre-push: check ## Run smoke only after the offline quality gate succeeds
 	+$(MAKE) $(CHECK_MAKE_FLAGS) smoke
 
+.PHONY: json-backend-check
+json-backend-check: ## Verify the patched JSON backend and installed compatibility
+	$(PYTHON) scripts/check_json_backend.py
+
 .PHONY: typecheck
 typecheck: ## Check strict core types using pyproject.toml
 	$(MYPY)
@@ -107,6 +118,14 @@ parity: ## Verify shared SQL and synthetic fixture contracts
 .PHONY: supply-chain
 supply-chain: ## Validate locked dependency origins and artifact hashes offline
 	$(PYTHON) scripts/check_supply_chain.py
+
+.PHONY: dbt-deps
+dbt-deps: ## Install the verified shared dbt package explicitly
+	$(DBT_INSTALL_COMMAND)
+
+.PHONY: dbt-package-check
+dbt-package-check: ## Verify installed dbt package bytes without mutation
+	$(PYTHON) scripts/check_dbt_package.py
 
 ##@ Documentation
 
@@ -146,4 +165,12 @@ backfill: ## Build the configured inclusive range of synthetic fixture dates
 smoke: ## Execute the project's actual fixture pipeline
 	$(TRAVEL_DEMO) parse
 	$(PYTHON) scripts/smoke_orchestrator.py
+.PHONY: stage
+stage: ## Capture one synthetic partition without warehouse writes
+	$(TRAVEL_DEMO) stage --date "$(DEMO_DATE)" --fixture
+
+.PHONY: replay
+replay: ## Replay a verified manifest (REPLAY_MANIFEST=/absolute/path)
+	@test -n "$(strip $(REPLAY_MANIFEST))" || (echo "REPLAY_MANIFEST is required" >&2; exit 2)
+	$(TRAVEL_DEMO) replay --manifest "$(REPLAY_MANIFEST)"
 # !SECTION
