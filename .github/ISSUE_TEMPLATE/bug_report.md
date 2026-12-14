@@ -16,9 +16,6 @@ Maintainer Notes
 - Link canonical procedures; retain explicit support and authorization boundaries.
 -->
 
-- [Expected and Actual Behavior](#expected-and-actual-behavior)
-- [Reproduction](#reproduction)
-
 ## Expected and Actual Behavior
 
 ## Reproduction

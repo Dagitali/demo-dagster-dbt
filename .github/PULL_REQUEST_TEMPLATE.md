@@ -11,10 +11,6 @@ Maintainer Notes
 - Link canonical procedures; retain explicit support and authorization boundaries.
 -->
 
-- [Problem and Resulting Behavior](#problem-and-resulting-behavior)
-- [Validation](#validation)
-- [Compatibility](#compatibility)
-
 ## Problem and Resulting Behavior
 
 Describe the trigger, previous behavior and resulting behavior.  Follow the [contributing guide] for
