@@ -201,3 +201,23 @@ def test_installed_popo_checks_linked_heading_anchors(tmp_path, anchor):
     )
     assert result.returncode == (0 if anchor == 'quick-start' else 1), result.stdout
     assert readme.read_bytes() == before
+
+
+@pytest.mark.parametrize(
+    ('heading', 'anchor'),
+    [
+        ('Review — 2026-12-14', 'review--2026-12-14'),
+        ('Review  Notes', 'review--notes'),
+    ],
+)
+def test_installed_popo_preserves_heading_separators(tmp_path, heading, anchor):
+    readme = tmp_path / 'README.md'
+    command = [sys.executable, '-m', 'popo', 'check-docs', '--root', str(tmp_path)]
+    for selected, valid in [(anchor, True), (anchor + '-missing', False)]:
+        readme.write_text(f'[Jump](#{selected})\n\n## {heading}\n')
+        before = readme.read_bytes()
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        assert (result.returncode == 0) is valid, result.stdout + result.stderr
+        if not valid:
+            assert 'anchor does not exist' in result.stdout + result.stderr
+        assert readme.read_bytes() == before
