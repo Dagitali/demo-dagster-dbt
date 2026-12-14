@@ -16,11 +16,8 @@ Maintainer Notes
 - Link canonical procedures; retain explicit support and authorization boundaries.
 -->
 
-- [name: Bug report
-about: Report a reproducible issue using synthetic inputs](#name-bug-reportabout-report-a-reproducible-issue-using-synthetic-inputs)
 - [Expected and Actual Behavior](#expected-and-actual-behavior)
 - [Reproduction](#reproduction)
-
 
 ## Expected and Actual Behavior
 
