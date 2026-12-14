@@ -63,14 +63,21 @@ branch, PR, merge, tag or publication.  Preserve historical tags and record outc
 ## Maintaining the Archive
 
 1. Draft an agreed candidate using the shared [release notes template] and local
-   [release record requirements], keeping version/date/status explicit.
-2. Reconcile scope, compatibility, upgrades, recovery and actual validation with reviewed changes.
-3. Index records newest first; verify tag provenance before describing a tag as existing.
-4. Preserve dated historical evidence.  Correct factual mistakes with provenance rather than
-   importing later behavior or test results into old records.
-5. Run `make docs-check parity` and complete the separate release gates before integration.
+   [release record requirements]; reconcile scope with metadata and the changelog.
+2. Use the project's main sections in order: Highlights, Change Scope, Compatibility and
+   Configuration, Support Boundary, Validation, Deployment and Rollback, and Known Limitations and
+   Follow-Up.  Include Breaking Changes and Deprecations under Compatibility and Configuration;
+   retain useful version-specific subsections and keep the contents list aligned.  Record actual
+   upgrade/recovery boundaries, completed checks and pending work.
+3. Add the record here newest first with a verified date and explicit status; do not invent
+   evidence.
+4. Preserve historical facts.  Correct factual errors with provenance rather than silently importing
+   current behavior into old records.
+5. Run `make docs-check parity` and complete the separate gates in the [release policy].
 
-Record preparation, integration, annotated tagging and publication as separate operations.
+No workflow automatically publishes these records.  Keep any separately authorized published notes
+consistent with the reviewed record.  Changes after a prepared candidate belong in `Unreleased`
+until the next candidate scope is agreed.
 
 [changelog]: ../../CHANGELOG.md
 [release policy]: ../../CONTRIBUTING.md#release-policy
