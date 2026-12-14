@@ -1,4 +1,19 @@
+<!--
+CHANGELOG.md
+demo-dagster-dbt
+
+Copyright © 2026 Dagitali LLC. All rights reserved.
+
+Changelog.
+
+Maintainer Notes
+- Verify behavior against executable sources; preserve project-specific contracts and evidence.
+- Keep reference definitions at the bottom, sorted by destination and then label.
+-->
+
 # Changelog
+
+Use the [reading guide] to interpret reconstructed history, tag dates and preparation narratives.
 
 - [Unreleased](#unreleased)
 - [\[0.2.0\] - 2026-12-09](#020---2026-12-09)
@@ -11,6 +26,12 @@
 
 ## Unreleased
 
+- Adopt the immutable Popo v0.24.8 release commit for GitHub-compatible heading separators; correct
+  Quickstart navigation and verify valid/invalid anchors through the installed checker.
+- Generalize Markdown structure, canonical contributor/release procedures and configuration/design
+  guidance using Popo's reference names, bottom placement and exact destination ordering.
+- Preserve Dagster asset/partition setup, JSON bridge safeguards and historical release evidence;
+  add shared Engineering navigation and project-specific workflow/support/test guides.
 - Capture the installed uv executable directory in generated Git hooks so GUI commits do not depend
   on shell activation or the caller's uv search path.
 - Verify native-PATH Git commits in fresh default/alternate environments and
@@ -65,7 +86,7 @@
 - Preserve CLI commands, warehouse/data contracts, models and risk interpretation.
 
 This entry describes a prepared candidate, not an existing tag or publication.  See
-[release preparation](docs/releases/v0.1.5.md).
+[release preparation].
 
 ## 0.1.4 and Earlier
 
@@ -89,4 +110,6 @@ and are not newly introduced by 0.1.5.
 - Add pinned local guardrails and typed NumPy ingestion contracts.
 - Enforce offline CI, dependency updates and shared contract drift checks.
 
-[release archive]: docs/releases/README.md
+[release notes archive]: docs/releases/README.md
+[reading guide]: docs/releases/README.md#reading-the-records
+[release preparation]: docs/releases/v0.1.5.md

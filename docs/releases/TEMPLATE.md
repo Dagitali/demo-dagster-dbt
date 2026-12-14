@@ -4,18 +4,21 @@ demo-dagster-dbt/docs/releases
 
 Copyright © 2026 Dagitali LLC. All rights reserved.
 
-Release-aligned scope, provenance and review guidance.
+Release Record Template.
 
 Maintainer Notes
-- Preserve tag provenance and revision-specific evidence limits.
-- Keep references at the bottom, sorted by destination and then label.
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
 -->
 
 # Release Record Template
 
-Copy this structure to an agreed version record.  Replace all placeholders, include an explicit
-version/date/status and preserve evidence limits.  Final-form wording does not create a tag or
-publication.  Follow the [release policy] for separately authorized delivery operations.
+Use the shared [release notes template] to draft a record.  This page retains the project's release
+section requirements and source-checkout boundaries.  Adapt the shared template's artifact fields to
+the actual supported contract; do not imply that wheel or source distributions were built.
+
+Create `vMAJOR.MINOR.PATCH.md` only for an agreed candidate.  Follow the [release policy] and
+[evidence boundaries]; prepared prose does not create a tag or publication.
 
 - [Highlights](#highlights)
 - [Change Scope](#change-scope)
@@ -29,42 +32,53 @@ publication.  Follow the [release policy] for separately authorized delivery ope
 
 ## Highlights
 
-Describe the user-visible result and agreed release status.
+Identify this project's candidate version, status and verified event date/timezone.  State the
+user-visible result without inferring tagging or publication from metadata or successful checks.
 
 ## Change Scope
 
-Summarize the reviewed diff and link to the changelog and relevant operating guides.
+Tie scope to the reviewed diff and changelog.  Distinguish consumer code, shared SQL, dependency,
+configuration and documentation effects.
 
 ## Compatibility and Configuration
 
-Record interpreter, dependency, shared SQL, schema and configuration effects.
+Describe CLI behavior, partition/schema contracts, shared package selection and environment effects.
+Keep distribution metadata separate from file-format and independently versioned SQL identifiers.
 
 ### Breaking Changes
 
-State confirmed breaks and migration steps; distinguish absence of recorded change from tested
-compatibility.
+Record confirmed interface or data migration requirements and supporting evidence.
 
 ### Deprecations
 
-List deprecations and replacements, or explicitly state none after reviewing scope.
+Identify affected commands or settings and their replacements, or state the limits of the record.
 
 ## Support Boundary
 
-State the supported source-checkout and platform boundaries without inheriting upstream promises.
+Preserve source-checkout and local writer/filesystem boundaries unless a separately reviewed change
+expands them.  Shared package or tool support promises do not automatically apply to this consumer.
 
 ## Validation
 
-Record revision, date, commands, actual local/hosted results and pending checks.  Link evidence and
-never transfer current-checkout results to a historical tag.  Advisory results are time-specific.
+Use the [testing guide] for this project's gates.  Record exact local/hosted outcomes and pending
+work; generic package-artifact fields may be inapplicable to the source-checkout contract.
 
 ## Deployment and Rollback
 
-Describe explicit setup and recovery.  Preserve consistent warehouse/raw-archive backups and the
-matching code/locks.  Assess schema compatibility before downgrading; raw and dbt transactions are
-separate.  Merging, tagging and publication remain separately authorized operations.
+Link the shared [release operations] and current [release policy], keeping historical outcomes
+separate from present routing and authorization.
+
+Describe explicit setup, generated SQL, warehouses, raw archives and schema compatibility.  Raw and
+dbt transactions have separate recovery boundaries.  Integration, GitFlow finishing, tagging and
+publication remain separately authorized.
 
 ## Known Limitations and Follow-Up
 
-Document material limits and planned migration/exit work without promising unimplemented features.
+Retain release-specific evidence gaps and next verification steps.  Do not transfer an earlier
+candidate's test or advisory results to a new revision.
 
-[release policy]: ../PUBLICATION.md
+[release policy]: ../../CONTRIBUTING.md#release-policy
+[testing guide]: ../TESTING.md
+[evidence boundaries]: README.md#evidence-boundaries
+[release operations]: README.md#release-operations
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md

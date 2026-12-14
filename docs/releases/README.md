@@ -14,13 +14,15 @@ Maintainer Notes
 # Release Notes Archive
 
 Use the [changelog] for concise history, the [release policy] for review/delivery routing, and the
-[release notes template] for new version records.  A versioned document alone does not establish
-publication or deployment.
+[release notes template] and local [release record requirements] for new version records.  A
+versioned document alone does not establish publication or deployment.
 
 - [0.2 Series](#02-series)
 - [0.1 Series](#01-series)
 - [Initial Scaffold](#initial-scaffold)
 - [Reading the Records](#reading-the-records)
+  - [Evidence Boundaries](#evidence-boundaries)
+  - [Release Operations](#release-operations)
 - [Maintaining the Archive](#maintaining-the-archive)
 
 ## 0.2 Series
@@ -44,26 +46,44 @@ publication or deployment.
 
 ## Reading the Records
 
+### Evidence Boundaries
+
 The missing v0.0.0 through v0.1.4 records were reconstructed from existing annotated tags and scoped
 commit diffs.  The v0.1.5/v0.1.6 preparation narratives remain intact, with explicit verified-tag
 provenance appended.  Index dates use the America/New_York tag dates recorded in each document.
 These dates are not inferred publication dates.  Original metadata mismatches and evidence limits
 are retained; current-checkout checks are never assigned to an old tag.
 
+### Release Operations
+
+Use the [release policy] for this project's authorization and routing, and the shared
+[release playbook] for general preparation and closeout.  A record does not authorize a release
+branch, PR, merge, tag or publication.  Preserve historical tags and record outcomes separately.
+
 ## Maintaining the Archive
 
-1. Copy the template for an agreed candidate, keeping version/date/status explicit.
-2. Reconcile scope, compatibility, upgrades, recovery and actual validation with reviewed changes.
-3. Index records newest first; verify tag provenance before describing a tag as existing.
-4. Preserve dated historical evidence.  Correct factual mistakes with provenance rather than
-   importing later behavior or test results into old records.
-5. Run `make docs-check parity` and complete the separate release gates before integration.
+1. Draft an agreed candidate using the shared [release notes template] and local
+   [release record requirements]; reconcile scope with metadata and the changelog.
+2. Use the project's main sections in order: Highlights, Change Scope, Compatibility and
+   Configuration, Support Boundary, Validation, Deployment and Rollback, and Known Limitations and
+   Follow-Up.  Include Breaking Changes and Deprecations under Compatibility and Configuration;
+   retain useful version-specific subsections and keep the contents list aligned.  Record actual
+   upgrade/recovery boundaries, completed checks and pending work.
+3. Add the record here newest first with a verified date and explicit status; do not invent
+   evidence.
+4. Preserve historical facts.  Correct factual errors with provenance rather than silently importing
+   current behavior into old records.
+5. Run `make docs-check parity` and complete the separate gates in the [release policy].
 
-Record preparation, integration, annotated tagging and publication as separate operations.
+No workflow automatically publishes these records.  Keep any separately authorized published notes
+consistent with the reviewed record.  Changes after a prepared candidate belong in `Unreleased`
+until the next candidate scope is agreed.
 
 [changelog]: ../../CHANGELOG.md
-[release policy]: ../PUBLICATION.md
-[release notes template]: TEMPLATE.md
+[release policy]: ../../CONTRIBUTING.md#release-policy
+[release record requirements]: TEMPLATE.md
+[release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
 [v0.0.0]: v0.0.0.md
 [v0.1.0]: v0.1.0.md
 [v0.1.1]: v0.1.1.md
