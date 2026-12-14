@@ -14,8 +14,8 @@ Maintainer Notes
 # Release Notes Archive
 
 Use the [changelog] for concise history, the [release policy] for review/delivery routing, and the
-[release notes template][release record requirements] for new version records.  A versioned document
-alone does not establish publication or deployment.
+[release notes template] and local [release record requirements] for new version records.  A
+versioned document alone does not establish publication or deployment.
 
 - [0.2 Series](#02-series)
 - [0.1 Series](#01-series)
@@ -62,8 +62,8 @@ branch, PR, merge, tag or publication.  Preserve historical tags and record outc
 
 ## Maintaining the Archive
 
-1. Draft an agreed candidate using the shared [release notes template][release record requirements]
-   and local [release record requirements], keeping version/date/status explicit.
+1. Draft an agreed candidate using the shared [release notes template] and local
+   [release record requirements], keeping version/date/status explicit.
 2. Reconcile scope, compatibility, upgrades, recovery and actual validation with reviewed changes.
 3. Index records newest first; verify tag provenance before describing a tag as existing.
 4. Preserve dated historical evidence.  Correct factual mistakes with provenance rather than
@@ -76,6 +76,7 @@ Record preparation, integration, annotated tagging and publication as separate o
 [release policy]: ../../CONTRIBUTING.md#release-policy
 [release record requirements]: TEMPLATE.md
 [release playbook]: https://github.com/Dagitali/engineering/blob/main/playbooks/release.md
+[release notes template]: https://github.com/Dagitali/engineering/blob/main/templates/releases/python-package.md
 [v0.0.0]: v0.0.0.md
 [v0.1.0]: v0.1.0.md
 [v0.1.1]: v0.1.1.md
