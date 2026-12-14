@@ -27,8 +27,8 @@ versioned document alone does not establish publication or deployment.
 
 ## 0.2 Series
 
-- [v0.2.0] — prepared candidate: shared dbt ownership, serialized writers and archive replay.  This
-  record does not establish an existing tag or publication.
+- [v0.2.0] — 2026-12-14: Shared dbt ownership, serialized writers, verified archive replay, JSON
+  backend remediation, GUI-safe hooks and reusable contributor documentation.
 
 ## 0.1 Series
 

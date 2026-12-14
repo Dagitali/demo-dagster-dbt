@@ -16,7 +16,7 @@ Maintainer Notes
 Use the [reading guide] to interpret reconstructed history, tag dates and preparation narratives.
 
 - [Unreleased](#unreleased)
-- [\[0.2.0\] - 2026-12-09](#020---2026-12-09)
+- [\[0.2.0\] - 2026-12-14](#020---2026-12-14)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
 - [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
   - [Fixed](#fixed)
@@ -25,6 +25,10 @@ Use the [reading guide] to interpret reconstructed history, tag dates and prepar
 - [0.1.4 and Earlier](#014-and-earlier)
 
 ## Unreleased
+
+No additional changes recorded.
+
+## [0.2.0] - 2026-12-14
 
 - Adopt the immutable Popo v0.24.8 release commit for GitHub-compatible heading separators; correct
   Quickstart navigation and verify valid/invalid anchors through the installed checker.
@@ -42,9 +46,6 @@ Use the [reading guide] to interpret reconstructed history, tag dates and prepar
 - Verify backend identity, the exact reviewed metadata substitution and all other installed
   dependency compatibility in setup, hooks and CI.
 - Keep the full advisory audit enabled; document the May 2027 bridge exit date.
-
-## [0.2.0] - 2026-12-09
-
 - Add checksum-verified, source-preserving offline replay and legacy audit export.
 - Expose stage/replay CLI commands, raw-only recovery and portable manifests.
 - Serialize warehouse operations across CLI and schedulers with bounded waits.
