@@ -7,13 +7,13 @@ Copyright © 2026 Dagitali LLC. All rights reserved.
 Scenario Architecture and Interview Walkthrough.
 
 Maintainer Notes
-- Verify behavior against executable sources; preserve project-specific contracts and evidence.
-- Keep reference definitions at the bottom, sorted by destination and then label.
+- Verify behavior against executable sources before updating this guide.
+- Link canonical procedures; retain explicit support and authorization boundaries.
 -->
 
 # Scenario Architecture and Interview Walkthrough
 
-See [architecture] for reusable component ownership.
+See [architecture] for the reusable layer boundaries.
 
 `NWS / synthetic fixture -> immutable content-addressed JSON -> validated raw.weather`
 `-> dbt stg_weather -> incremental fct_weather_risk -> mart_airport_day`
@@ -32,8 +32,8 @@ execute in the dbt model transaction; integration tests verify correction/deleti
 Quality: unit/range/station/time contracts before load, PK uniqueness, explicit missing measures,
 per-date airport coverage, mart grain and metric bounds, full raw/fact reconciliation.  No minimum
 observation cadence is enforced: coverage is a presence check, not proof of 24-hour completeness.
-Monitor observation counts and missingness before real decisions.  Use [archive replay] for the
-public replay CLI, portable manifests and raw-only recovery.
+Monitor observation counts and missingness before real decisions.  Captured manifests can be
+validated and restored with the public stage/replay CLI.  See [archive replay].
 
 - [Operational Boundaries](#operational-boundaries)
 - [Five-Minute Interview Story](#five-minute-interview-story)
@@ -42,25 +42,23 @@ public replay CLI, portable manifests and raw-only recovery.
 
 ## Operational Boundaries
 
-POSIX advisory locks serialize complete ingest/build operations across all
-cooperating local CLI and orchestrator entry points. The lock is warehouse-scoped,
-reentrant in one thread and released by the kernel on process exit. Set
-TRAVEL_LOCK_TIMEOUT to a finite nonnegative number of seconds (default 30).
-Linux/macOS local filesystems are supported; Windows, distributed workers without
-a shared local filesystem, network lock semantics and non-cooperating writers
-are outside this demo's contract. Lock files remain in place to preserve inode
-identity. Raw and dbt transactions are still separate; dbt failure requires a
-retry, not an automatic claim of atomic publication.
+POSIX advisory locks serialize complete ingest/build operations across all cooperating local CLI and
+orchestrator entry points.  The lock is warehouse-scoped, reentrant in one thread and released by
+the kernel on process exit.  Set TRAVEL_LOCK_TIMEOUT to a finite nonnegative number of seconds
+(default 30).  Linux/macOS local filesystems are supported; Windows, distributed workers without a
+shared local filesystem, network lock semantics and non-cooperating writers are outside this demo's
+contract.  Lock files remain in place to preserve inode identity.  Raw and dbt transactions are
+still separate; dbt failure requires a retry, not an automatic claim of atomic publication.
 
-Schedulers stage immutable snapshots without opening DuckDB, then hold one lock
-across snapshot validation, raw replacement and the complete dbt invocation.
-Retries republish the captured input without another network request. Different
-warehouses use independent locks; CLI build targets use unique artifact paths.
+Schedulers stage immutable snapshots without opening DuckDB, then hold one lock across snapshot
+validation, raw replacement and the complete dbt invocation.  Retries republish the captured input
+without another network request.  Different warehouses use independent locks; CLI build targets use
+unique artifact paths.
 
 ## Five-Minute Interview Story
 
 1. State the stakeholder question: which Northeast airports had elevated weather exposure?
-2. Show `make demo`, the three mart rows and provenance. Explain proxy vs actual delays.
+2. Show `make demo`, the three mart rows and provenance.  Explain proxy vs actual delays.
 3. Replay the date: stable fact count, additional audit row.
 4. Run the two-day fixture backfill and demonstrate late correction tests.
 5. Show scheduler dependency graph, retries and partition semantics.
@@ -80,8 +78,8 @@ installed baseline.
 
 ## Shared Transformations
 
-Models and SQL tests now come from the pinned [shared package][shared dbt setup].  The consumer owns
-its profile and orchestration rather than editable SQL copies.
+Models and SQL tests now come from the pinned [shared dbt setup].  The consumer owns its profile and
+orchestration rather than editable SQL copies.
 
 [Make guide]: ../.make/README.md
 [architecture]: ../ARCHITECTURE.md

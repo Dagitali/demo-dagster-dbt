@@ -30,7 +30,7 @@ ordinary checks do not synchronize dependencies or install the shared dbt packag
 | `make test-unit` | Exercise isolated contracts, CLI and guardrail behavior |
 | `make test-integration` | Exercise actual local database/dbt ingestion and recovery |
 | `make check` | Run the offline lock, source, package, style, type, policy, docs, parity and test gates |
-| `make check-pre-push` | Complete the quality gate before executing the actual fixture materialization |
+| `make check-pre-push` | Complete the quality gate before executing the actual fixture pipeline |
 
 Fixture validation requires no live travel/weather API.  The [workflow map] explains
 fresh-clone/bootstrap and network-dependent advisory checks.  Read `make help` and the Make recipes
