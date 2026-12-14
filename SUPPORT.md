@@ -37,13 +37,16 @@ establish compatibility with every platform or promise maintenance of older rele
 
 ## Where to Get Help
 
-Read the [README], [documentation index] and [release archive] before reporting a problem.  After
-pulling dependency changes, run `make install` before validation: Git does not install generated
-dependencies.  The [testing guide] explains gate selection.
+- Start with the [README], [documentation index] and shared [learnings].
+- Review the [release archive] for version-specific changes and compatibility notes.
+- Use the [issue forms] for reproducible bugs, concrete feature requests or documentation
+  corrections.
+- Follow the [security policy] for sensitive vulnerabilities; request a private channel before
+  sharing confidential evidence.
 
-Use the [issue forms] for reproducible bugs, concrete feature requests or documentation corrections.
-Follow the [security policy] for sensitive vulnerabilities; request a private channel before sharing
-confidential evidence.
+After pulling dependency changes, run `make install` before validation: Git does not install
+generated dependencies.  The [testing guide] explains gate selection.  Shared troubleshooting
+patterns supplement this project's commands and contracts; they do not replace them.
 
 ## What to Include
 
@@ -67,3 +70,4 @@ optional publication; each remains a separately authorized operation.
 [testing guide]: docs/TESTING.md
 [release archive]: docs/releases/README.md
 [issue forms]: https://github.com/Dagitali/demo-dagster-dbt/issues/new/choose
+[learnings]: https://github.com/Dagitali/engineering/blob/main/learnings/python-and-repository-tooling.md
