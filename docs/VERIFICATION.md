@@ -17,6 +17,7 @@ These dated documentation and execution snapshots do not establish the current c
 counts, dependency baseline or hosted settings.  Use [testing guide] for maintained validation
 procedures.
 
+- [Release 0.2.0 Validation — 2026-12-14](#release-020-validation--2026-12-14)
 - [Dependency Policy Snapshot — 2026-12-14](#dependency-policy-snapshot--2026-12-14)
 - [Shared dbt Git Package Verification](#shared-dbt-git-package-verification)
 - [Hosted Dependency Audit History](#hosted-dependency-audit-history)
@@ -29,6 +30,34 @@ procedures.
 - [Validation Consistency Pass — 2026-12-03](#validation-consistency-pass--2026-12-03)
 - [CI and Dependency Repair — 2026-12-09](#ci-and-dependency-repair--2026-12-09)
 - [Shared dbt, Locking and Replay — 2026-12-09](#shared-dbt-locking-and-replay--2026-12-09)
+
+## Release 0.2.0 Validation — 2026-12-14
+
+The December 14 preparation starts from the reviewed develop baseline.  Python metadata, its local
+lock entry and the dbt wrapper already report 0.2.0; the SQL dependency remains independently
+versioned at 0.1.5.  Candidate finalization changes release documentation, not dependencies or
+runtime behavior.  The prior December 9 changelog date recorded preparation, not a published 0.2.0
+tag.
+
+- The baseline `make check-pre-push` passed lock/source/package checks, lint, strict typing,
+  repository policy, Markdown, parity, all 124 unit/integration tests and the native Dagster smoke.
+  The smoke built three dbt models and passed all 13 SQL tests with explicit synthetic input.
+- The isolated locked pip-audit query passed for all 153 registry entries with zero known
+  vulnerabilities reported.  No advisory was ignored; Git Popo and the local editable project remain
+  outside registry lookup under the documented policy.
+- Fresh-clone setup passed in both default and alternate environments, including full gates,
+  all-file hooks, real native-PATH Git commits and metadata/lock immutability checks.  The temporary
+  clones validate the committed develop baseline, not uncommitted candidate documents.
+
+After applying the final-form candidate documents, `make check-pre-push` passed again with all 124
+Python tests, three dbt models, 13 SQL tests and a successful Dagster run.  The v0.2.0
+release-changelog check and every pre-commit-stage hook passed.  A separate audit verified all 37
+tracked Markdown files, sorted bottom references, preserved anchors and unchanged older release
+records.  These results cover the local uncommitted candidate documents on `release/0.2.0`.
+
+Final candidate documentation checks and hosted release checks remain distinct.  This preparation
+creates no tag or publication and changes no hosted settings.  The JSON bridge still requires its
+May 2027 migration review and exit plan.  Local evidence does not verify live APIs or hosted CI.
 
 ## Dependency Policy Snapshot — 2026-12-14
 
