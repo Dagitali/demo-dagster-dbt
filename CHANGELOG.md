@@ -13,6 +13,8 @@ Maintainer Notes
 
 # Changelog
 
+Use the [reading guide] to interpret reconstructed history, tag dates and preparation narratives.
+
 - [Unreleased](#unreleased)
 - [\[0.2.0\] - 2026-12-09](#020---2026-12-09)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
@@ -109,4 +111,5 @@ and are not newly introduced by 0.1.5.
 - Enforce offline CI, dependency updates and shared contract drift checks.
 
 [release notes archive]: docs/releases/README.md
+[reading guide]: docs/releases/README.md#reading-the-records
 [release preparation]: docs/releases/v0.1.5.md

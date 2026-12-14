@@ -141,9 +141,9 @@ Review [Python support] before selecting a runtime, and use the [automation sett
 environment and tool-selection controls.
 
 Run `make check-pre-push` for the complete offline gate and fixture pipeline.  Use the
-[contributing guide] for style and environment selection, the [Workflow map][workflow map] for
-automation ownership and the [release policy] for candidate validation.  The [test layout] describes
-test discovery.  Fixture success does not verify live-source access.
+[contributing guide] for style and environment selection, the [Workflow map] for automation
+ownership and the [release policy] for candidate validation.  The [test layout] describes test
+discovery.  Fixture success does not verify live-source access.
 
 ## License
 
@@ -174,7 +174,7 @@ belong in committed metadata rather than copied setup policy.
 [agent instructions]: AGENTS.md
 [Architecture]: ARCHITECTURE.md
 [changelog]: CHANGELOG.md
-[workflow map]: CI-CD-WORKFLOWS.md
+[Workflow map]: CI-CD-WORKFLOWS.md
 [contributing guide]: CONTRIBUTING.md
 [Branch protection]: CONTRIBUTING.md#protected-branches-and-pr-routing
 [release policy]: CONTRIBUTING.md#release-policy
