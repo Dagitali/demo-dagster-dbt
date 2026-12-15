@@ -16,6 +16,7 @@ Maintainer Notes
 Use the [reading guide] to interpret reconstructed history, tag dates and preparation narratives.
 
 - [Unreleased](#unreleased)
+- [\[0.2.2\] - 2026-12-15](#022---2026-12-15)
 - [\[0.2.1\] - 2026-12-15](#021---2026-12-15)
 - [\[0.2.0\] - 2026-12-14](#020---2026-12-14)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
@@ -28,6 +29,15 @@ Use the [reading guide] to interpret reconstructed history, tag dates and prepar
 ## Unreleased
 
 No additional changes recorded.
+
+## [0.2.2] - 2026-12-15
+
+- Update locked Dagster core, webserver, GraphQL, pipes and shared packages from 1.13.32 to 1.13.33,
+  and dagster-dbt from 0.29.32 to 0.29.33, following the dependency update in PR #21.
+- Align Python metadata, the local lock entry and the dbt consumer wrapper at 0.2.2 without further
+  third-party resolution changes; retain the independent shared SQL pin and JSON compatibility
+  bridge.
+- Add release-specific upgrade, rollback and validation records for the updated dependency graph.
 
 ## [0.2.1] - 2026-12-15
 
