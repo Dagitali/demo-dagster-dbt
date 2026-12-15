@@ -16,6 +16,7 @@ Maintainer Notes
 Use the [reading guide] to interpret reconstructed history, tag dates and preparation narratives.
 
 - [Unreleased](#unreleased)
+- [\[0.2.1\] - 2026-12-15](#021---2026-12-15)
 - [\[0.2.0\] - 2026-12-14](#020---2026-12-14)
 - [\[0.1.6\] - 2026-12-09](#016---2026-12-09)
 - [\[0.1.5\] - 2026-12-09](#015---2026-12-09)
@@ -27,6 +28,15 @@ Use the [reading guide] to interpret reconstructed history, tag dates and prepar
 ## Unreleased
 
 No additional changes recorded.
+
+## [0.2.1] - 2026-12-15
+
+- Update locked Dagster core, webserver, GraphQL, pipes and shared packages from 1.13.31 to 1.13.32,
+  and dagster-dbt from 0.29.31 to 0.29.32.
+- Remove GitPython, gitdb, smmap and sqlglotrs from the resolved dependency graph.
+- Align Python metadata, the local lock entry and the dbt consumer wrapper at 0.2.1; retain the
+  independently pinned demo-dbt-travel 0.1.5 SQL project and JSON compatibility bridge.
+- Add release-specific upgrade, recovery and validation documentation.
 
 ## [0.2.0] - 2026-12-14
 
