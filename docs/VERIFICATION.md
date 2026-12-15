@@ -17,6 +17,7 @@ These dated documentation and execution snapshots do not establish the current c
 counts, dependency baseline or hosted settings.  Use [testing guide] for maintained validation
 procedures.
 
+- [Release 0.2.2 Validation — 2026-12-15](#release-022-validation--2026-12-15)
 - [Release 0.2.1 Validation — 2026-12-15](#release-021-validation--2026-12-15)
 - [Release 0.2.0 Validation — 2026-12-14](#release-020-validation--2026-12-14)
 - [Dependency Policy Snapshot — 2026-12-14](#dependency-policy-snapshot--2026-12-14)
@@ -31,6 +32,38 @@ procedures.
 - [Validation Consistency Pass — 2026-12-03](#validation-consistency-pass--2026-12-03)
 - [CI and Dependency Repair — 2026-12-09](#ci-and-dependency-repair--2026-12-09)
 - [Shared dbt, Locking and Replay — 2026-12-09](#shared-dbt-locking-and-replay--2026-12-09)
+
+## Release 0.2.2 Validation — 2026-12-15
+
+This patch starts from the merged PR #21 dependency update in develop.  Python metadata, the local
+project lock entry and the dbt consumer wrapper report 0.2.2.  Shared SQL remains independently
+pinned at 0.1.5; release preparation preserves the integrated third-party graph.
+
+Local validation on December 15, 2026 used project metadata 0.2.2 with Dagster 1.13.33 and
+dagster-dbt 0.29.33.  The shared SQL pin and temporary meteorjson compatibility bridge retained
+their reviewed versions.
+
+- `make install` installed the locked environment and verified the shared SQL package and JSON
+  backend.  The version-only release lock change preserved all third-party versions, dependency
+  edges, sources and artifact hashes from the merged PR #21 baseline.
+- `make check-pre-push` passed offline lock, supply-chain/package, style, strict typing, repository
+  policy, Markdown, parity and all 124 Python tests.  The native Dagster fixture run succeeded,
+  building three dbt models and passing all 13 SQL tests.
+- The dated v0.2.2 changelog check and all pre-commit-stage hooks passed.  The documentation audit
+  covered all 39 Markdown files, including the new release record, with Title Case, sorted bottom
+  references, preserved anchors and unchanged older release records.
+- Fresh-clone setup passed in default and alternate environments, including full quality gates,
+  all-file hooks, ordinary Git commits with a minimal native PATH and metadata/lock immutability.  A
+  disposable Git snapshot carried the uncommitted candidate's metadata, lock and documentation;
+  temporary commits remained outside the project repository.  Final evidence prose was checked
+  separately after these executions.
+- The isolated locked pip-audit query covered 149 registry entries and reported no known
+  vulnerabilities.  Git-sourced Popo and the editable local project remain outside registry advisory
+  lookup under the documented policy; no advisory was ignored.
+
+These observations describe the tested local 0.2.2 snapshot.  They do not verify hosted CI, live
+weather access, reporting or repository protections.  Advisory results are time-bound, and the
+existing JSON bridge retains its May 2027 migration review and exit requirements.
 
 ## Release 0.2.1 Validation — 2026-12-15
 
