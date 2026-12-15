@@ -27,6 +27,8 @@ versioned document alone does not establish publication or deployment.
 
 ## 0.2 Series
 
+- [v0.2.1] — 2026-12-15: Dagster dependency maintenance, aligned patch metadata and verified
+  source-checkout upgrade guidance.
 - [v0.2.0] — 2026-12-14: Shared dbt ownership, serialized writers, verified archive replay, JSON
   backend remediation, GUI-safe hooks and reusable contributor documentation.
 
@@ -93,3 +95,4 @@ until the next candidate scope is agreed.
 [v0.1.5]: v0.1.5.md
 [v0.1.6]: v0.1.6.md
 [v0.2.0]: v0.2.0.md
+[v0.2.1]: v0.2.1.md
